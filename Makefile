@@ -15,38 +15,45 @@ ifdef GXX
   endif
 
   GCC_CFLAGS:=-fomit-frame-pointer -Wno-stringop-truncation -Wno-format-truncation -Wno-format-overflow $(CPPFLAGS_$(ARCH))
-  #GCC_CFLAGS:=-fomit-frame-pointer $(CPPFLAGS_$(ARCH))
 else
   CC=clang
   CXX=clang++
   CLANG_CFLAGS:=
 endif
 
-#CPPFLAGS= -g -Wall -ffast-math -pipe $(CLANG_CFLAGS) $(GCC_CFLAGS)
-CPPFLAGS= -O3 -Wall -ffast-math -pipe $(CLANG_CFLAGS) $(GCC_CFLAGS)
-#CPPFLAGS= -O3 -Wall -ffast-math -pipe $(CLANG_CFLAGS) $(GCC_CFLAGS) -DHT_MODE
+CPPFLAGS= -g -Wall -ffast-math -pipe $(CLANG_CFLAGS) $(GCC_CFLAGS)
+#CPPFLAGS= -O3 -Wall -ffast-math -pipe $(CLANG_CFLAGS) $(GCC_CFLAGS)
 
 SRCS = splat.cpp
+OBJS = $(SRCS:.cpp=.o)
 C_SRCS = itwom3.0.c
+C_OBJS = $(C_SRCS:.c=.o)
 
-OBJS = $(SRCS:.cpp=.o) $(C_SRCS:.c=.o)
-
-#LDFLAGS = -lm -lbz2 -lpthread -Wl,-stack_size -Wl,0x1000000
 LDFLAGS = -lm -lbz2 -lpthread
 
-all: splat
+all: splat splat-hd utils
 
-splat: $(OBJS)
-	$(CXX) $(CPPFLAGS) -o $@ $^ $(LDFLAGS)
+splat: $(SRCS) $(C_OBJS)
+	$(CXX) $(CPPFLAGS) -std=c++11 $(INCLUDES) -c $(SRCS)
+	$(CXX) $(CPPFLAGS) -o $@ $(OBJS) $(C_OBJS) $(LDFLAGS)
 
-.PHONY: clean
+splat-hd: $(SRCS) $(C_OBJS)
+	$(CXX) $(CPPFLAGS) -DHD_MODE -std=c++11 $(INCLUDES) -c $(SRCS)
+	$(CXX) $(CPPFLAGS) -o $@ $(OBJS) $(C_OBJS) $(LDFLAGS)
+
+utils:
+	cd utils && make
+
+install:
+	./install all
+
+.PHONY: clean utils install
 clean:
-	@rm -f *.o splat splat-hd splat-mt
+	cd utils && make clean
+	@rm -f *.o splat splat-hd
 
 .SUFFIXES: .c .cpp .o
 .c.o:
 	$(CC) $(CPPFLAGS) -std=c99 -pedantic $(INCLUDES) -c $<
 
-.cpp.o:
-	$(CXX) $(CPPFLAGS) -std=c++11 $(INCLUDES) -c $<
 
