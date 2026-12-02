@@ -90,13 +90,17 @@ After building, run
 
 **SPLAT! 2.0 uses a new command-line parser (CLI11) with improved help and error messages.**
 
-**Breaking Change:** Multi-character options now require double dashes (`--`) instead of single dash (`-`).
+**What changed:** Multi-character options now take double dashes (`--`) instead of a single dash (`-`).
 
 **Examples:**
 - Old: `splat -t tx.qth -hd -sc -itwom`
 - New: `splat -t tx.qth --hd --sc --itwom`
 
 Single-character options like `-t`, `-r`, `-c`, `-L` remain unchanged.
+
+The single-dash spellings are still accepted so that existing scripts keep
+working. They now print a notice naming each one, and they are deprecated and
+may be removed in a future release.
 
 For full details, see [CLI11_MIGRATION.md](CLI11_MIGRATION.md) or run `splat --help`.
 

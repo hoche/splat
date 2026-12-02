@@ -12,6 +12,123 @@
 #include "splat_run.h"
 #include <CLI/CLI.hpp>
 #include <iostream>
+#include <utility>
+#include <vector>
+
+namespace {
+
+/* Multi-character options took a single dash before SPLAT! 2.0. CLI11 reads
+ * "-ppm" as the short-option cluster "-p pm", so without this table the old
+ * spellings would quietly mean something else instead of being rejected:
+ * "-ppm" would write a terrain profile named "pm", "-tif" would name a
+ * second transmitter, "-sc" and "-st" would load a city file. */
+const std::pair<const char *, const char *> kLegacyOptions[] = {
+    {"-ani", "--ani"},
+    {"-ano", "--ano"},
+    {"-db", "--db"},
+    {"-dB", "--db"},
+    {"-dbm", "--dbm"},
+    {"-erp", "--erp"},
+    {"-fz", "--fz"},
+    {"-gc", "--gc"},
+    {"-geo", "--geo"},
+    {"-gpsav", "--gpsav"},
+    {"-hd", "--hd"},
+    {"-imperial", "--imperial"},
+    {"-itwom", "--itwom"},
+    {"-jpg", "--jpg"},
+    {"-json", "--json"},
+    {"-kml", "--kml"},
+    {"-kmz", "--kmz"},
+    {"-log", "--log"},
+    {"-maxpages", "--maxpages"},
+    {"-msl", "--msl"},
+    {"-nf", "--nf"},
+    {"-ngs", "--ngs"},
+    {"-ppm", "--ppm"},
+    {"-proj", "--proj"},
+    {"-sc", "--sc"},
+    {"-sdelim", "--sdelim"},
+    {"-st", "--st"},
+    {"-tif", "--tif"},
+    {"-udt", "--udt"},
+};
+
+const char *LegacyReplacement(const std::string &arg) {
+    for (const auto &legacy : kLegacyOptions) {
+        if (arg == legacy.first) {
+            return legacy.second;
+        }
+    }
+    return nullptr;
+}
+
+/* Rewrites pre-2.0 single-dash spellings to their double-dash form and
+ * reports what was rewritten. argv[0] and everything following a bare "--"
+ * are left alone. */
+std::vector<std::string> RewriteLegacyOptions(
+    int argc, const char *argv[],
+    std::vector<std::pair<std::string, std::string>> &rewritten) {
+    std::vector<std::string> args;
+    bool end_of_options = false;
+
+    args.reserve(static_cast<size_t>(argc));
+
+    for (int x = 0; x < argc; x++) {
+        std::string arg = argv[x];
+
+        if (x == 0 || end_of_options) {
+            args.push_back(arg);
+            continue;
+        }
+
+        if (arg == "--") {
+            end_of_options = true;
+            args.push_back(arg);
+            continue;
+        }
+
+        const char *replacement = LegacyReplacement(arg);
+
+        if (replacement == nullptr) {
+            args.push_back(arg);
+            continue;
+        }
+
+        bool already_seen = false;
+        for (const auto &pair : rewritten) {
+            if (pair.first == arg) {
+                already_seen = true;
+                break;
+            }
+        }
+
+        if (! already_seen) {
+            rewritten.push_back(std::make_pair(arg, std::string(replacement)));
+        }
+
+        args.push_back(replacement);
+    }
+
+    return args;
+}
+
+void WarnAboutLegacyOptions(
+    const std::vector<std::pair<std::string, std::string>> &rewritten) {
+    std::cerr << "\n*** NOTICE: Multi-character options now take a double "
+                 "dash. The single-dash\n    spellings below were accepted "
+                 "for this run, but are deprecated and may be\n    removed "
+                 "in a future release:\n\n";
+
+    for (const auto &pair : rewritten) {
+        std::cerr << "        " << pair.first << "  ->  " << pair.second
+                  << "\n";
+    }
+
+    std::cerr << "\n";
+}
+
+}  // namespace
 
 void SetupCLI11(CLI::App &app, SplatRun &sr, CommandLineOptions &options) {
     app.description("SPLAT!: An RF Signal Path Loss And Terrain Analysis Tool");
@@ -319,8 +436,22 @@ bool ParseCommandLine(int argc, const char *argv[], SplatRun &sr,
     CLI::App app;
     SetupCLI11(app, sr, options);
 
+    std::vector<std::pair<std::string, std::string>> rewritten;
+    std::vector<std::string> args = RewriteLegacyOptions(argc, argv, rewritten);
+
+    if (! rewritten.empty()) {
+        WarnAboutLegacyOptions(rewritten);
+    }
+
+    std::vector<const char *> rewritten_argv;
+    rewritten_argv.reserve(args.size());
+    for (const std::string &arg : args) {
+        rewritten_argv.push_back(arg.c_str());
+    }
+
     try {
-        app.parse(argc, argv);
+        app.parse(static_cast<int>(rewritten_argv.size()),
+                  rewritten_argv.data());
     } catch (const CLI::ParseError &e) {
         // Handle help and version specially
         if (e.get_exit_code() == static_cast<int>(CLI::ExitCodes::Success)) {

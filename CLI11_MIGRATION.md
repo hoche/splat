@@ -42,10 +42,14 @@ Successfully migrated SPLAT!'s command-line parsing from manual `strcmp`-based p
 - Easier to test
 
 ### 4. **Backward Compatibility**
-- All original options preserved
-- Same behavior (value clamping, defaults, etc.)
-- All 68 existing tests pass
-- All 308 total tests pass
+- Every option from SPLAT! 1.x is still accepted, including the single-dash
+  spellings of multi-character options (deprecated; see Breaking Changes)
+- Same value clamping and defaults
+
+Three things did change, and are not covered by the single-dash rewrite:
+- `-h` (height plot) has no short form; use `--height-plot`
+- Bare `-v` is an error rather than a no-op; it requires a value
+- The `"c and L are exclusive options, ignoring L."` warning was dropped
 
 ## Technical Details
 
@@ -156,6 +160,27 @@ splat -t tx.qth -hd -sc -itwom -maxpages 36
 ```bash
 splat -t tx.qth --hd --sc --itwom --maxpages 36
 ```
+
+The single-dash spellings are still accepted. A pre-parse pass rewrites them
+to the double-dash form and prints a notice listing what it rewrote:
+
+```
+*** NOTICE: Multi-character options now take a double dash. The single-dash
+    spellings below were accepted for this run, but are deprecated and may be
+    removed in a future release:
+
+        -hd  ->  --hd
+        -sc  ->  --sc
+```
+
+This pass exists because CLI11 would otherwise read the old spellings as
+short-option clusters rather than rejecting them: `-ppm` would become
+`-p pm` and write a terrain profile named `pm`, `-tif` would become `-t if`
+and name a second transmitter, and `-sc` and `-st` would load a city file.
+Those invocations ran to completion and produced the wrong output.
+
+A bare `--` ends the rewriting, so an argument that genuinely begins with a
+single dash can still be passed through.
 
 ### Affected Options
 

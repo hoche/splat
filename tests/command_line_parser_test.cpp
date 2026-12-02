@@ -22,7 +22,13 @@ std::vector<const char *> MakeArgv(const std::vector<std::string> &args) {
 // Test fixture for command-line parser
 class CommandLineParserTest : public ::testing::Test {
   protected:
-    void SetUp() override {
+    void SetUp() override { ResetRun(); }
+
+    // Restore the pre-parse state. Tests that parse more than one command
+    // line call this between parses.
+    void ResetRun() {
+        options = CommandLineOptions();
+
         // Initialize SplatRun with defaults
         sr.maxpages = 16;
         sr.arraysize = -1;
@@ -878,4 +884,168 @@ TEST_F(CommandLineParserTest, ConflictingCoverageAndPathLoss) {
     EXPECT_TRUE(result);
     EXPECT_TRUE(sr.coverage);
     EXPECT_TRUE(sr.LRmap);
+}
+
+// Pre-2.0 single-dash spellings of multi-character options
+//
+// CLI11 reads "-ppm" as the short-option cluster "-p pm", so without the
+// rewrite pass these would quietly mean something else instead of being
+// rejected. The tests below pin down the cases that silently misparsed.
+
+TEST_F(CommandLineParserTest, LegacyPpmIsNotATerrainProfile) {
+    std::vector<std::string> args = {"splat", "-t", "tx.qth", "-ppm"};
+    auto argv = MakeArgv(args);
+
+    testing::internal::CaptureStderr();
+    bool result = ParseCommandLine(args.size(), argv.data(), sr, options);
+    std::string notice = testing::internal::GetCapturedStderr();
+
+    EXPECT_TRUE(result);
+    EXPECT_EQ(sr.imagetype, IMAGETYPE_PPM);
+
+    // Must not be read as "-p pm"
+    EXPECT_TRUE(options.terrain_file.empty());
+    EXPECT_FALSE(sr.terrain_plot);
+
+    EXPECT_NE(notice.find("-ppm  ->  --ppm"), std::string::npos);
+}
+
+TEST_F(CommandLineParserTest, LegacyTifIsNotASecondTransmitter) {
+    std::vector<std::string> args = {"splat", "-t", "tx.qth", "-tif"};
+    auto argv = MakeArgv(args);
+
+    testing::internal::CaptureStderr();
+    bool result = ParseCommandLine(args.size(), argv.data(), sr, options);
+    testing::internal::GetCapturedStderr();
+
+    EXPECT_TRUE(result);
+    EXPECT_EQ(sr.imagetype, IMAGETYPE_GEOTIFF);
+
+    // Must not be read as "-t if"
+    ASSERT_EQ(options.tx_site_files.size(), 1u);
+    EXPECT_EQ(options.tx_site_files[0], "tx.qth");
+}
+
+TEST_F(CommandLineParserTest, LegacyScAndStAreNotCityFiles) {
+    std::vector<std::string> args = {"splat", "-t", "tx.qth", "-sc", "-st"};
+    auto argv = MakeArgv(args);
+
+    testing::internal::CaptureStderr();
+    bool result = ParseCommandLine(args.size(), argv.data(), sr, options);
+    testing::internal::GetCapturedStderr();
+
+    EXPECT_TRUE(result);
+    EXPECT_TRUE(sr.smooth_contours);
+    EXPECT_FALSE(sr.multithread);
+
+    // Must not be read as "-s c" and "-s t"
+    EXPECT_TRUE(options.city_files.empty());
+}
+
+TEST_F(CommandLineParserTest, LegacyOptionWithValue) {
+    std::vector<std::string> args = {"splat", "-t", "tx.qth", "-maxpages",
+                                     "64"};
+    auto argv = MakeArgv(args);
+
+    testing::internal::CaptureStderr();
+    bool result = ParseCommandLine(args.size(), argv.data(), sr, options);
+    testing::internal::GetCapturedStderr();
+
+    EXPECT_TRUE(result);
+    EXPECT_EQ(sr.maxpages, 64);
+}
+
+// "-dB" was a case variant of "-db"; both map to --db
+TEST_F(CommandLineParserTest, LegacyUppercaseDbAlias) {
+    std::vector<std::string> args = {"splat", "-t", "tx.qth", "-dB", "90"};
+    auto argv = MakeArgv(args);
+
+    testing::internal::CaptureStderr();
+    bool result = ParseCommandLine(args.size(), argv.data(), sr, options);
+    std::string notice = testing::internal::GetCapturedStderr();
+
+    EXPECT_TRUE(result);
+    EXPECT_EQ(sr.contour_threshold, 90);
+    EXPECT_NE(notice.find("-dB  ->  --db"), std::string::npos);
+}
+
+// The deprecation notice names each rewritten option once, and says nothing
+// when the current spellings are used.
+TEST_F(CommandLineParserTest, LegacyNoticeIsDeduplicatedAndQuietWhenUnused) {
+    std::vector<std::string> args = {"splat", "-t",   "tx.qth",
+                                     "-kml",  "-kml", "-hd"};
+    auto argv = MakeArgv(args);
+
+    testing::internal::CaptureStderr();
+    EXPECT_TRUE(ParseCommandLine(args.size(), argv.data(), sr, options));
+    std::string notice = testing::internal::GetCapturedStderr();
+
+    EXPECT_NE(notice.find("may be\n    removed in a future release"),
+              std::string::npos);
+    EXPECT_EQ(notice.find("-kml  ->  --kml"), notice.rfind("-kml  ->  --kml"));
+    EXPECT_NE(notice.find("-hd  ->  --hd"), std::string::npos);
+
+    ResetRun();
+
+    std::vector<std::string> current = {"splat", "-t", "tx.qth", "--kml",
+                                        "--hd"};
+    auto current_argv = MakeArgv(current);
+
+    testing::internal::CaptureStderr();
+    EXPECT_TRUE(
+        ParseCommandLine(current.size(), current_argv.data(), sr, options));
+    EXPECT_EQ(testing::internal::GetCapturedStderr(), "");
+}
+
+// Every pre-2.0 multi-character option still parses
+TEST_F(CommandLineParserTest, AllLegacyOptionsAccepted) {
+    const std::vector<std::pair<std::string, std::string>> legacy = {
+        {"-ani", "in.ano"},  {"-ano", "out.ano"}, {"-db", "90"},
+        {"-dB", "90"},       {"-dbm", ""},        {"-erp", "50"},
+        {"-fz", "50"},       {"-gc", "10"},       {"-geo", ""},
+        {"-gpsav", ""},      {"-hd", ""},         {"-imperial", ""},
+        {"-itwom", ""},      {"-jpg", ""},        {"-json", ""},
+        {"-kml", ""},        {"-kmz", ""},        {"-log", "cmd.log"},
+        {"-maxpages", "64"}, {"-msl", ""},        {"-nf", ""},
+        {"-ngs", ""},        {"-ppm", ""},        {"-proj", "epsg:3857"},
+        {"-sc", ""},         {"-sdelim", ":"},    {"-st", ""},
+        {"-tif", ""},        {"-udt", "udt.txt"},
+    };
+
+    for (const auto &entry : legacy) {
+        ResetRun();
+
+        std::vector<std::string> args = {"splat", "-t", "tx.qth", entry.first};
+        if (! entry.second.empty()) {
+            args.push_back(entry.second);
+        }
+        auto argv = MakeArgv(args);
+
+        testing::internal::CaptureStderr();
+        bool result = ParseCommandLine(args.size(), argv.data(), sr, options);
+        std::string notice = testing::internal::GetCapturedStderr();
+
+        EXPECT_TRUE(result) << entry.first << " was rejected";
+        EXPECT_FALSE(options.parse_error) << entry.first;
+        EXPECT_NE(notice.find(entry.first + "  ->  --"), std::string::npos)
+            << entry.first << " was not reported as deprecated";
+
+        // None of these should be mistaken for an option that takes a
+        // filename
+        EXPECT_TRUE(options.terrain_file.empty()) << entry.first;
+        EXPECT_TRUE(options.city_files.empty()) << entry.first;
+        EXPECT_EQ(options.tx_site_files.size(), 1u) << entry.first;
+    }
+}
+
+// A bare "--" ends option rewriting
+TEST_F(CommandLineParserTest, LegacyRewriteStopsAtDoubleDash) {
+    std::vector<std::string> args = {"splat", "-t", "tx.qth", "--", "-ppm"};
+    auto argv = MakeArgv(args);
+
+    testing::internal::CaptureStderr();
+    ParseCommandLine(args.size(), argv.data(), sr, options);
+    std::string notice = testing::internal::GetCapturedStderr();
+
+    EXPECT_EQ(notice.find("-ppm"), std::string::npos);
 }
