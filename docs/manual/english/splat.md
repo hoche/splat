@@ -61,36 +61,36 @@ Display Options:
        --ngs, --no-greyscale        Display greyscale topography as white
 
 Image Formats (mutually exclusive):
-       --ppm                        Generate PPM images
-       --jpg                        Generate JPEG images
-       --tif                        Generate GeoTIFF images
+      --ppm                        Generate PPM images
+      --jpg                        Generate JPEG images
+      --tif                        Generate GeoTIFF images
        --proj, --projection <proj>  Map projection (epsg:3857 or epsg:4326)
 
 Output Formats:
-       --kml                        Generate Google Earth .kml output
-       --kmz                        Generate Google Earth .kmz output (compressed)
-       --geo                        Generate Xastir .geo georeference file
-       --json                       Create JSON configuration file
-       --dbm                        Plot power level (dBm) vs field strength
+      --kml                        Generate Google Earth .kml output
+      --kmz                        Generate Google Earth .kmz output (compressed)
+      --geo                        Generate Xastir .geo georeference file
+      --json                       Create JSON configuration file
+      --dbm                        Plot power level (dBm) vs field strength
 
 Execution Options:
        -v, --verbose <level>        Verbosity (0=quiet, 1=normal, default 1)
        --st, --single-thread        Use single CPU thread (classic mode)
        --hd, --high-definition      HD mode (3600 ppd, requires SRTM-1 SDF)
-       --itwom                      Use ITWOM model instead of Longley-Rice
-       --imperial                   Use imperial units for all I/O
-       --msl                        TX/RX altitudes are MSL instead of AGL
-       --gpsav                      Preserve gnuplot temp files after execution
-       --maxpages <n>               Analysis region: 1,4,9,16,25,36,49,64 (default 16)
+      --itwom                      Use ITWOM model instead of Longley-Rice
+      --imperial                   Use imperial units for all I/O
+      --msl                        TX/RX altitudes are MSL instead of AGL
+      --gpsav                      Preserve gnuplot temp files after execution
+      --maxpages <n>               Analysis region: 1,4,9,16,25,36,49,64 (default 16)
        --sdelim, --sdf-delimiter <c> Lat/lon delimiter in SDF filenames (default "_")
 
 Help:
        -?, --help                   Show this help message
-       --version                    Show version information
+      --version                    Show version information
 ```
 
 **Note:** As of version 2.0, multi-character options require double dashes (`--`). 
-For example, use `--hd` instead of `-hd`, and `--sc` instead of `-sc`.
+For example, use `--hd` instead of `--hd`, and `--sc` instead of `--sc`.
 
 ## DESCRIPTION
 
@@ -199,7 +199,7 @@ For further information on ITM propagation model parameters, please refer to:
 - http://www.its.bldrdoc.gov/resources/radio-propagation-software/itm/itm.aspx
 - http://www.softwright.com/faq/engineering/prop_longley_rice.html
 
-The last parameter in the `.lrp` file corresponds to the transmitter's Effective Radiated Power (ERP), and is optional. If it is included in the `.lrp` file, then **SPLAT!** will compute received signal strength levels and field strength level contours when performing ITM studies. If the parameter is omitted, path loss is computed instead. The ERP provided in the `.lrp` file can be overridden by using **SPLAT!**'s `-erp` command-line switch. If the `.lrp` file contains an ERP parameter and the generation of path loss rather than field strength contours is desired, the ERP can be assigned to zero using the `-erp` switch without having to edit the `.lrp` file to accomplish the same result.
+The last parameter in the `.lrp` file corresponds to the transmitter's Effective Radiated Power (ERP), and is optional. If it is included in the `.lrp` file, then **SPLAT!** will compute received signal strength levels and field strength level contours when performing ITM studies. If the parameter is omitted, path loss is computed instead. The ERP provided in the `.lrp` file can be overridden by using **SPLAT!**'s `--erp` command-line switch. If the `.lrp` file contains an ERP parameter and the generation of path loss rather than field strength contours is desired, the ERP can be assigned to zero using the `--erp` switch without having to edit the `.lrp` file to accomplish the same result.
 
 ## CITY LOCATION FILES
 
@@ -245,7 +245,7 @@ The number and type of switches passed to **SPLAT!** determine its mode of opera
      -b filename(s) of cartographic boundary file(s) to import (5 max)
      -p filename of terrain profile graph to plot
      -e filename of terrain elevation graph to plot
-     -h filename of terrain height graph to plot
+     --height-plot filename of terrain height graph to plot
      -H filename of normalized terrain height graph to plot
      -l filename of path loss graph to plot
      -o filename of topographic map to generate (without suffix)
@@ -255,43 +255,43 @@ The number and type of switches passed to **SPLAT!** determine its mode of opera
      -N do not produce unnecessary site or obstruction reports
      -f frequency for Fresnel zone calculation (MHz)
      -R modify default range for -c or -L (miles/kilometers)
-    -sc display smooth rather than quantized contour levels
-    -db threshold beyond which contours will not be displayed
-    -nf do not plot Fresnel zones in height plots
-    -fz Fresnel zone clearance percentage (default = 60)
-    -gc ground clutter height (feet/meters)
-   -ngs display greyscale topography as white in images
-   -erp override ERP in .lrp file (Watts)
-   -ano name of alphanumeric output file
-   -ani name of alphanumeric input file
-   -udt name of user defined terrain input file
-   -kml generate Google Earth (.kml) compatible output
-   -kmz generate Google Earth compressed (.kmz) output
-   -geo generate an Xastir .geo georeference file (with image output)
-   -dbm plot signal power level contours rather than field strength
-   -log copy command line string to this output file
-   -json create JSON file containing configuration 
- -gpsav preserve gnuplot temporary working files after SPLAT! execution
-   -itwom invoke the ITWOM model instead of using Longley-Rice
--imperial employ imperial rather than metric units for all user I/O
--maxpages [16] Maximum Analysis Region capability: 1, 4, 9, 16, 25, 36, 49, 64
-  -sdelim [_] Lat and lon delimeter in SDF filenames 
-     -hd Use High Definition mode (3600 ppd vs 1200 ppd). Requires SRTM-1 SDF files.
-     -st use a single CPU thread (classic mode)
--msl assume TX and RX site altitudes are referenced from MSL instead of AGL
+   --sc display smooth rather than quantized contour levels
+   --db threshold beyond which contours will not be displayed
+   --nf do not plot Fresnel zones in height plots
+   --fz Fresnel zone clearance percentage (default = 60)
+   --gc ground clutter height (feet/meters)
+  --ngs display greyscale topography as white in images
+  --erp override ERP in .lrp file (Watts)
+  --ano name of alphanumeric output file
+  --ani name of alphanumeric input file
+  --udt name of user defined terrain input file
+  --kml generate Google Earth (.kml) compatible output
+  --kmz generate Google Earth compressed (.kmz) output
+  --geo generate an Xastir .geo georeference file (with image output)
+  --dbm plot signal power level contours rather than field strength
+  --log copy command line string to this output file
+  --json create JSON file containing configuration 
+ --gpsav preserve gnuplot temporary working files after SPLAT! execution
+  --itwom invoke the ITWOM model instead of using Longley-Rice
+--imperial employ imperial rather than metric units for all user I/O
+--maxpages [16] Maximum Analysis Region capability: 1, 4, 9, 16, 25, 36, 49, 64
+ --sdelim [_] Lat and lon delimeter in SDF filenames 
+    --hd Use High Definition mode (3600 ppd vs 1200 ppd). Requires SRTM-1 SDF files.
+    --st use a single CPU thread (classic mode)
+--msl assume TX and RX site altitudes are referenced from MSL instead of AGL
 ```
 
 The command-line options for `splat` and `splat-hd` are identical.
 
 ### High Definition Mode
 
-**SPLAT!** can operate in High Definition (HD) mode by using the `-hd` command-line switch. HD mode provides significantly higher terrain resolution by using 3600 pixels per degree instead of the standard 1200 pixels per degree. This corresponds to 1 arc-second resolution versus the standard 3 arc-second resolution.
+**SPLAT!** can operate in High Definition (HD) mode by using the `--hd` command-line switch. HD mode provides significantly higher terrain resolution by using 3600 pixels per degree instead of the standard 1200 pixels per degree. This corresponds to 1 arc-second resolution versus the standard 3 arc-second resolution.
 
 **Key characteristics of HD mode:**
 
 - **Resolution**: 1 arc-second (approximately 30 meters at the equator) vs. 3 arc-second (approximately 90 meters) in standard mode
 - **Data requirements**: Requires high-resolution SDF files generated from SRTM-1 data using the `srtm2sdf-hd` utility
-- **File naming**: HD mode SDF files are named with an `-hd` suffix (e.g., `N40W074-hd.sdf` or `N40W074-hd.sdf.bz2`)
+- **File naming**: HD mode SDF files are named with an `--hd` suffix (e.g., `N40W074-hd.sdf` or `N40W074-hd.sdf.bz2`)
 - **Memory usage**: HD mode requires significantly more memory due to the 3x increase in resolution (9x more data points per square degree)
 - **Accuracy**: Provides more accurate terrain analysis, particularly important for short-range links and detailed obstruction analysis
 - **Compatibility**: Output files from HD mode are not compatible with standard mode and vice versa due to resolution differences
@@ -299,20 +299,20 @@ The command-line options for `splat` and `splat-hd` are identical.
 **Example usage:**
 
 ```bash
-splat -t tx_site.qth -r rx_site.qth -hd
+splat -t tx_site.qth -r rx_site.qth --hd
 ```
 
 **Important notes:**
 
-- When using `-maxpages 1`, HD mode is required (standard mode requires `-maxpages` to be at least 4)
+- When using `--maxpages 1`, HD mode is required (standard mode requires `--maxpages` to be at least 4)
 - User-defined terrain features in HD mode are interpreted as 1 arc-second in size, compared to 3 arc-seconds in standard mode
 - All analysis types (point-to-point, coverage, path loss) are supported in HD mode
 - Alphanumeric output files generated in one mode cannot be imported into the other mode
 
-The `-log` command line switch causes all invoked command line options to be logged to a file of your choosing (`logfile.txt`):
+The `--log` command line switch causes all invoked command line options to be logged to a file of your choosing (`logfile.txt`):
 
 ```bash
-splat -t tx_site -r rx_site -s nj_cities -o topo_map -log logfile.txt
+splat -t tx_site -r rx_site -s nj_cities -o topo_map --log logfile.txt
 ```
 
 **SPLAT!** operates in two distinct modes: *point-to-point mode*, and *area prediction mode*. Either a line-of-sight (LOS) or Irregular Terrain (ITM) propagation model may be invoked by the user. True Earth, four-thirds Earth, or any other user-defined Earth radius may be specified when performing line-of-sight analysis.
@@ -325,10 +325,10 @@ splat -t tx_site -r rx_site -s nj_cities -o topo_map -log logfile.txt
 splat -t tx_site.qth -r rx_site.qth
 ```
 
-invokes a line-of-sight terrain analysis between the transmitter specified in `tx_site.qth` and receiver specified in `rx_site.qth` using a True Earth radius model, and writes a **SPLAT!** Path Analysis Report to the current working directory. The report contains details of the transmitter and receiver sites, and identifies the location of any obstructions detected along the line-of-sight path. If an obstruction can be cleared by raising the receive antenna to a greater altitude, **SPLAT!** will indicate the minimum antenna height required for a line-of-sight path to exist between the transmitter and receiver locations specified. Note that metric units (kilometers, meters) are specified unless the `-imperial` switch is added to **SPLAT!**'s command line options:
+invokes a line-of-sight terrain analysis between the transmitter specified in `tx_site.qth` and receiver specified in `rx_site.qth` using a True Earth radius model, and writes a **SPLAT!** Path Analysis Report to the current working directory. The report contains details of the transmitter and receiver sites, and identifies the location of any obstructions detected along the line-of-sight path. If an obstruction can be cleared by raising the receive antenna to a greater altitude, **SPLAT!** will indicate the minimum antenna height required for a line-of-sight path to exist between the transmitter and receiver locations specified. Note that metric units (kilometers, meters) are specified unless the `--imperial` switch is added to **SPLAT!**'s command line options:
 
 ```bash
-splat -t tx_site.qth -r rx_site.qth -imperial
+splat -t tx_site.qth -r rx_site.qth --imperial
 ```
 
 If the antenna must be raised a significant amount, this determination may take a few moments. Note that the results provided are the *minimum* necessary for a line-of-sight path to exist, and in the case of this simple example, do not take Fresnel zone clearance requirements into consideration.
@@ -363,10 +363,10 @@ splat -t tx_site -r rx_site -e elevation_profile.png
 
 The graph produced using this switch illustrates the elevation and depression angles resulting from the terrain between the receiver's location and the transmitter site from the perspective of the receiver's location. A second trace is plotted between the left side of the graph (receiver's location) and the location of the transmitting antenna on the right. This trace illustrates the elevation angle required for a line-of-sight path to exist between the receiver and transmitter locations. If the trace intersects the elevation profile at any point on the graph, then this is an indication that a line-of-sight path does not exist under the conditions given, and the obstructions can be clearly identified on the graph at the point(s) of intersection.
 
-A graph illustrating terrain height referenced to a line-of-sight path between the transmitter and receiver may be generated using the `-h` switch:
+A graph illustrating terrain height referenced to a line-of-sight path between the transmitter and receiver may be generated using the `--height-plot` switch:
 
 ```bash
-splat -t tx_site -r rx_site -h height_profile.png
+splat -t tx_site -r rx_site --height-plot height_profile.png
 ```
 
 A terrain height plot normalized to the transmitter and receiver antenna heights can be obtained using the `-H` switch:
@@ -383,10 +383,10 @@ The first Fresnel Zone, and 60% of the first Fresnel Zone can be added to height
 splat -t tx_site -r rx_site -f 439.250 -H normalized_height_profile.png
 ```
 
-Fresnel Zone clearances other 60% can be specified using the `-fz` switch as follows:
+Fresnel Zone clearances other 60% can be specified using the `--fz` switch as follows:
 
 ```bash
-splat -t tx_site -r rx_site -f 439.250 -fz 75 -H height_profile2.png
+splat -t tx_site -r rx_site -f 439.250 --fz 75 -H height_profile2.png
 ```
 
 A graph showing ITM path loss may be plotted using the `-l` switch:
@@ -395,7 +395,7 @@ A graph showing ITM path loss may be plotted using the `-l` switch:
 splat -t tx_site -r rx_site -l path_loss_profile.png
 ```
 
-As before, adding the `-imperial` switch forces the graphs to be plotted using imperial units of measure. The `-gpsav` switch instructs **SPLAT!** to preserve (rather than delete) the **gnuplot** working files generated during **SPLAT!** execution, allowing the user to edit these files and re-run **gnuplot** if desired.
+As before, adding the `--imperial` switch forces the graphs to be plotted using imperial units of measure. The `--gpsav` switch instructs **SPLAT!** to preserve (rather than delete) the **gnuplot** working files generated during **SPLAT!** execution, allowing the user to edit these files and re-run **gnuplot** if desired.
 
 When performing a point-to-point analysis, a **SPLAT!** Path Analysis Report is generated in the form of a text file with a `.txt` filename extension. The report contains bearings and distances between the transmitter and receiver, as well as the free-space and ITM path loss for the path being analyzed. The mode of propagation for the path is given as *Line-of-Sight*, *Single Horizon*, *Double Horizon*, *Diffraction Dominant*, or *Troposcatter Dominant*. Additionally, if the receiver is located at the peak of a single obstruction or at the peak of a second obstruction, **SPLAT!** will report *RX at Peak Terrain Along Path* when operating under the ITWOM propagation model.
 
@@ -433,7 +433,7 @@ Topographic output is invoked using the `-o` switch:
 splat -t tx_site -r rx_site -o topo_map
 ```
 
-By default, **SPLAT!** generates PNG format images. The output filename extension is optional; if omitted, **SPLAT!** will append the appropriate extension based on the selected image format (.png, .jpg, .ppm, or .tif). Use the `-ppm`, `-jpg`, or `-tif` switches to change the output format. The `-proj` switch can be used with GDAL formats (-png, -tif, or -jpg) to set the map projection (epsg:3857 for Web Mercator or epsg:4326 for WGS84).
+By default, **SPLAT!** generates PNG format images. The output filename extension is optional; if omitted, **SPLAT!** will append the appropriate extension based on the selected image format (.png, .jpg, .ppm, or .tif). Use the `--ppm`, `--jpg`, or `--tif` switches to change the output format. The `--proj` switch can be used with GDAL formats (-png, --tif, or --jpg) to set the map projection (epsg:3857 for Web Mercator or epsg:4326 for WGS84).
 
 In this example, `topo_map.png` will illustrate the locations of the transmitter and receiver sites specified. In addition, the great circle path between the two sites will be drawn over locations for which an unobstructed path exists to the transmitter at a receiving antenna height equal to that of the receiver site (specified in `rx_site.qth`).
 
@@ -461,10 +461,10 @@ In this example, four separate terrain profiles and obstruction reports will be 
 
 **SPLAT!** generated topographic maps are 24-bit TrueColor images. By default, PNG format is used, which provides lossless compression and is highly recommended for storage. Alternative formats (PPM, JPG, or GeoTIFF) can be selected using the appropriate command-line switches. Images may be viewed, edited, or converted to other graphic formats by popular image viewing applications such as **xv**, **The GIMP**, **ImageMagick**, and **XPaint**.
 
-The `-ngs` option assigns all terrain to the color white, and can be used when it is desirable to generate a map that is devoid of terrain:
+The `--ngs` option assigns all terrain to the color white, and can be used when it is desirable to generate a map that is devoid of terrain:
 
 ```bash
-splat -t tx_site -r rx_site -b co34_d00.dat -ngs -o white_map
+splat -t tx_site -r rx_site -b co34_d00.dat --ngs -o white_map
 ```
 
 The resulting image file can be converted to PNG format with a transparent background using **ImageMagick**'s **convert** utility:
@@ -473,7 +473,7 @@ The resulting image file can be converted to PNG format with a transparent backg
 convert -transparent "#FFFFFF" white_map.png transparent_map.png
 ```
 
-The `-proj` option allows you to specify the map projection for GDAL-based output formats (PNG, JPG, or GeoTIFF). This option is only available when GDAL support is compiled into **SPLAT!**. Two projections are supported:
+The `--proj` option allows you to specify the map projection for GDAL-based output formats (PNG, JPG, or GeoTIFF). This option is only available when GDAL support is compiled into **SPLAT!**. Two projections are supported:
 
 - `epsg:3857` - Web Mercator projection (used by Google Maps, OpenStreetMap)
 - `epsg:4326` - WGS84 geographic coordinate system (latitude/longitude)
@@ -481,10 +481,10 @@ The `-proj` option allows you to specify the map projection for GDAL-based outpu
 Example usage:
 
 ```bash
-splat -t tx_site -L 30.0 -o coverage -tif -proj epsg:3857
+splat -t tx_site -L 30.0 -o coverage --tif --proj epsg:3857
 ```
 
-Note that the `-proj` option only works with GDAL output formats. If used with PPM output, it will be ignored with a warning message.
+Note that the `--proj` option only works with GDAL output formats. If used with PPM output, it will be ignored with a warning message.
 
 ## REGIONAL COVERAGE ANALYSIS
 
@@ -494,7 +494,7 @@ Note that the `-proj` option only works with GDAL output formats. If used with P
 splat -t tx_site -c 30.0 -s cities.dat -b co34_d00.dat -o tx_coverage
 ```
 
-In this example, **SPLAT!** generates a topographic map called `tx_coverage.png` that illustrates the predicted line-of-sight regional coverage of `tx_site` to receiving locations having antennas 30.0 feet above ground level (AGL). If the `-imperial` switch is used, the argument following the `-c` switch is interpreted as being in feet rather than in meters. The contents of `cities.dat` are plotted on the map, as are the cartographic boundaries contained in the file `co34_d00.dat`.
+In this example, **SPLAT!** generates a topographic map called `tx_coverage.png` that illustrates the predicted line-of-sight regional coverage of `tx_site` to receiving locations having antennas 30.0 feet above ground level (AGL). If the `--imperial` switch is used, the argument following the `-c` switch is interpreted as being in feet rather than in meters. The contents of `cities.dat` are plotted on the map, as are the cartographic boundaries contained in the file `co34_d00.dat`.
 
 When plotting line-of-sight paths and areas of regional coverage, **SPLAT!** by default does not account for the effects of atmospheric bending. However, this behavior may be modified by using the Earth radius multiplier (`-m`) switch:
 
@@ -511,7 +511,7 @@ When performing a regional analysis, **SPLAT!** generates a site report for each
 **SPLAT!** can also display line-of-sight coverage areas for as many as four separate transmitter sites on a common topographic map. For example:
 
 ```bash
-splat -t site1 site2 site3 site4 -c 10.0 -imperial -o network
+splat -t site1 site2 site3 site4 -c 10.0 --imperial -o network
 ```
 
 plots the regional line-of-sight coverage of site1, site2, site3, and site4 based on a receive antenna located 10.0 meters above ground level. A topographic map is then written to the file `network.png`. The line-of-sight coverage area of the transmitters are plotted as follows in the colors indicated (along with their corresponding RGB values in decimal):
@@ -539,7 +539,7 @@ If separate `.qth` files are generated, each representing a common site location
 
 ## PATH LOSS ANALYSIS
 
-If the `-c` switch is replaced by a `-L` switch, an ITM path loss map, a field strength map, or a received power map for the transmitter site(s) specified may be generated. The type of analysis generated depends on the presence or absence of an `-erp` switch followed by a positive valued argument (or equivalent ERP entry in the appropriate `.lrp` file), or the presence or absence of the `-dBm` switch. The following example would generate an ITM path loss map:
+If the `-c` switch is replaced by a `-L` switch, an ITM path loss map, a field strength map, or a received power map for the transmitter site(s) specified may be generated. The type of analysis generated depends on the presence or absence of an `--erp` switch followed by a positive valued argument (or equivalent ERP entry in the appropriate `.lrp` file), or the presence or absence of the `-dBm` switch. The following example would generate an ITM path loss map:
 
 ```bash
 splat -t wnjt -L 30.0 -s cities.dat -b co34_d00.dat -o path_loss_map
@@ -547,15 +547,15 @@ splat -t wnjt -L 30.0 -s cities.dat -b co34_d00.dat -o path_loss_map
 
 In this mode, **SPLAT!** generates a multi-color map illustrating expected signal levels in areas surrounding the transmitter site. A legend at the bottom of the map correlates each color with a specific path loss range in decibels.
 
-The `-db` switch allows a threshold to be set beyond which contours will not be plotted on the map. For example, if a path loss beyond -140 dB is irrelevant to the survey being conducted, **SPLAT!**'s path loss plot can be constrained to the region bounded by the 140 dB attenuation contour as follows:
+The `--db` switch allows a threshold to be set beyond which contours will not be plotted on the map. For example, if a path loss beyond -140 dB is irrelevant to the survey being conducted, **SPLAT!**'s path loss plot can be constrained to the region bounded by the 140 dB attenuation contour as follows:
 
 ```bash
-splat -t wnjt-dt -L 30.0 -s cities.dat -b co34_d00.dat -db 140 -o plot
+splat -t wnjt-dt -L 30.0 -s cities.dat -b co34_d00.dat --db 140 -o plot
 ```
 
 The path loss contour threshold may be expressed as either a positive or negative quantity.
 
-The path loss analysis range may be modified to a user-specific distance using the `-R` switch. The argument must be given in kilometers (or miles if the `-imperial` switch is used). If a range wider than the generated topographic map is specified, **SPLAT!** will perform ITM path loss calculations between all four corners of the area prediction map.
+The path loss analysis range may be modified to a user-specific distance using the `-R` switch. The argument must be given in kilometers (or miles if the `--imperial` switch is used). If a range wider than the generated topographic map is specified, **SPLAT!** will perform ITM path loss calculations between all four corners of the area prediction map.
 
 The colors used to illustrate contour regions in **SPLAT!** generated coverage maps may be tailored by the user by creating or modifying **SPLAT!**'s color definition files. **SPLAT!** color definition files have the same base name as the transmitter's `.qth` file, but carry `.lcf`, `.scf`, and `.dcf` extensions. If the necessary file does not exist in the current working when **SPLAT!** is run, a file containing default color definition parameters that is suitable for manual editing by the user is written into the current directory.
 
@@ -597,17 +597,17 @@ A path loss color definition file possesses the following structure (`wnjt-dt.lc
 230: 255, 194, 204
 ```
 
-If the path loss is less than 80 dB, the color Red (RGB = 255, 0, 0) is assigned to the region. If the path loss is greater than or equal to 80 dB, but less than 90 db, then Dark Orange (255, 128, 0) is assigned to the region. Orange (255, 165, 0) is assigned to regions having a path loss greater than or equal to 90 dB, but less than 100 dB, and so on. Greyscale terrain is displayed beyond the 230 dB path loss contour. Adding the `-sc` switch will smooth the transitions between the specified quantized contour levels.
+If the path loss is less than 80 dB, the color Red (RGB = 255, 0, 0) is assigned to the region. If the path loss is greater than or equal to 80 dB, but less than 90 db, then Dark Orange (255, 128, 0) is assigned to the region. Orange (255, 165, 0) is assigned to regions having a path loss greater than or equal to 90 dB, but less than 100 dB, and so on. Greyscale terrain is displayed beyond the 230 dB path loss contour. Adding the `--sc` switch will smooth the transitions between the specified quantized contour levels.
 
 ## FIELD STRENGTH ANALYSIS
 
-If the transmitter's effective radiated power (ERP) is specified in the transmitter's `.lrp` file, or expressed on the command-line using the `-erp` switch, field strength contours referenced to decibels over one microvolt per meter (dBuV/m) rather than path loss are produced:
+If the transmitter's effective radiated power (ERP) is specified in the transmitter's `.lrp` file, or expressed on the command-line using the `--erp` switch, field strength contours referenced to decibels over one microvolt per meter (dBuV/m) rather than path loss are produced:
 
 ```bash
-splat -t wnjt-dt -L 30.0 -erp 46000 -db 30 -o plot
+splat -t wnjt-dt -L 30.0 --erp 46000 --db 30 -o plot
 ```
 
-The `-db` switch can be used in this mode as before to limit the extent to which field strength contours are plotted. When plotting field strength contours, however, the argument given is interpreted as being expressed in dBuV/m.
+The `--db` switch can be used in this mode as before to limit the extent to which field strength contours are plotted. When plotting field strength contours, however, the argument given is interpreted as being expressed in dBuV/m.
 
 **SPLAT!** field strength color definition files share a very similar structure to `.lcf` files used for plotting path loss:
 
@@ -675,13 +675,13 @@ Signal strength contours for some common VHF and UHF broadcasting services in th
 
 ## RECEIVED POWER LEVEL ANALYSIS
 
-If the transmitter's effective radiated power (ERP) is specified in the transmitter's `.lrp` file, or expressed on the command-line using the `-erp` switch, and the `-dbm` switch is invoked, received power level contours referenced to decibels over one milliwatt (dBm) are produced:
+If the transmitter's effective radiated power (ERP) is specified in the transmitter's `.lrp` file, or expressed on the command-line using the `--erp` switch, and the `--dbm` switch is invoked, received power level contours referenced to decibels over one milliwatt (dBm) are produced:
 
 ```bash
-splat -t wnjt-dt -L 30.0 -erp 46000 -dbm -db -100 -o plot
+splat -t wnjt-dt -L 30.0 --erp 46000 --dbm --db -100 -o plot
 ```
 
-The `-db` switch can be used to limit the extent to which received power level contours are plotted. When plotting power level contours, the argument given is interpreted as being expressed in dBm.
+The `--db` switch can be used to limit the extent to which received power level contours are plotted. When plotting power level contours, the argument given is interpreted as being expressed in dBm.
 
 **SPLAT!** received power level color definition files share a very similar structure to the color definition files described earlier, except that the power levels in dBm may be either positive or negative, and are limited to a range between +40 dBm and -200 dBm:
 
@@ -772,10 +772,10 @@ This process can be expedited by exporting the contour data produced by **SPLAT!
 For example, an alphanumeric output file containing path loss information can be generated by **SPLAT!** for a receive site 30 feet above ground level over a 50 mile radius surrounding a transmitter site to a maximum path loss of 140 dB (assuming ERP is not specified in the transmitter's `.lrp` file) using the following syntax:
 
 ```bash
-splat -t kvea -L 30.0 -R 50.0 -db 140 -ano pathloss.dat
+splat -t kvea -L 30.0 -R 50.0 --db 140 --ano pathloss.dat
 ```
 
-If ERP is specified in the `.lrp` file or on the command line through the `-erp` switch, the alphanumeric output file will instead contain predicted field values in dBuV/m. If the `-dBm` command line switch is used, then the alphanumeric output file will contain receive signal power levels in dBm.
+If ERP is specified in the `.lrp` file or on the command line through the `--erp` switch, the alphanumeric output file will instead contain predicted field values in dBuV/m. If the `-dBm` command line switch is used, then the alphanumeric output file will contain receive signal power levels in dBm.
 
 **SPLAT!** alphanumeric output files can exceed many hundreds of megabytes in size. They contain information relating to the boundaries of the region they describe followed by latitudes (degrees North), longitudes (degrees West), azimuths (referenced to True North), elevations (to the first obstruction), followed by either path loss (in dB), received field strength (in dBuV/m), or received signal power level (in dBm) **without regard to the transmitting antenna's radiation pattern**.
 
@@ -812,7 +812,7 @@ When modifying **SPLAT!** path loss files to reflect antenna pattern data, *only
 Modified alphanumeric output files can be imported back into **SPLAT!** for generating revised coverage maps provided that the ERP and -dBm options are used as they were when the alphanumeric output file was originally generated:
 
 ```bash
-splat -t kvea -ani pathloss.dat -s city.dat -b county.dat -o map
+splat -t kvea --ani pathloss.dat -s city.dat -b county.dat -o map
 ```
 
 Note that alphanumeric output files generated by `splat` cannot be used with `splat-hd`, or vice-versa due to the resolution incompatibility between the two versions of the program. Also, each of the three types of alphanumeric output files are incompatible with one another, so a file containing path loss data cannot be imported into **SPLAT!** to produce signal strength or received power level contours, etc.
@@ -852,16 +852,16 @@ latitude_1, longitude_1, height_1
 
 ### Usage
 
-A user-defined terrain file is imported into a **SPLAT!** analysis using the `-udt` switch:
+A user-defined terrain file is imported into a **SPLAT!** analysis using the `--udt` switch:
 
 ```bash
-splat -t tx_site -r rx_site -udt buildings.udt -o map
+splat -t tx_site -r rx_site --udt buildings.udt -o map
 ```
 
-Multiple UDT files can be loaded by specifying the `-udt` switch multiple times:
+Multiple UDT files can be loaded by specifying the `--udt` switch multiple times:
 
 ```bash
-splat -t tx_site -r rx_site -udt buildings.udt -udt towers.udt -o map
+splat -t tx_site -r rx_site --udt buildings.udt --udt towers.udt -o map
 ```
 
 ### Example UDT File
@@ -911,13 +911,13 @@ splat -t tx_site -r rx_site -udt buildings.udt -udt towers.udt -o map
 
 ## GROUND CLUTTER
 
-The height of ground clutter can be specified using the `-gc` switch:
+The height of ground clutter can be specified using the `--gc` switch:
 
 ```bash
-splat -t wnjt-dt -r kd2bd -gc 30.0 -H wnjt-dt_path.png
+splat -t wnjt-dt -r kd2bd --gc 30.0 -H wnjt-dt_path.png
 ```
 
-The `-gc` switch as the effect of raising the overall terrain by the specified amount in meters (or feet if the `-imperial` switch is invoked), except over areas at sea-level and at the transmitting and receiving antenna locations.
+The `--gc` switch as the effect of raising the overall terrain by the specified amount in meters (or feet if the `--imperial` switch is invoked), except over areas at sea-level and at the transmitting and receiving antenna locations.
 
 ## SIMPLE TOPOGRAPHIC MAP GENERATION
 
@@ -939,26 +939,26 @@ If a topographic map centered about a single site out to a minimum specified rad
 splat -t tx_site -R 50.0 -s NJ_Cities -b NJ_Counties -o topo_map
 ```
 
-where -R specifies the minimum radius of the map in kilometers (or miles if the `-imperial` switch is used). Note that the tx_site name and location are not displayed in this example. If display of this information is desired, simply create a **SPLAT!** city file (`-s` option) and append it to the list of command-line options illustrated above.
+where -R specifies the minimum radius of the map in kilometers (or miles if the `--imperial` switch is used). Note that the tx_site name and location are not displayed in this example. If display of this information is desired, simply create a **SPLAT!** city file (`-s` option) and append it to the list of command-line options illustrated above.
 
 If the `-o` switch and output filename are omitted in these operations, topographic output is written to a file named `tx_site.png` in the current working directory by default.
 
 ## GEOREFERENCE FILE GENERATION
 
-Topographic, coverage (`-c`), and path loss contour (`-L`) maps generated by **SPLAT!** may be imported into **Xastir** (X Amateur Station Tracking and Information Reporting) software by generating a georeference file using **SPLAT!**'s `-geo` switch:
+Topographic, coverage (`-c`), and path loss contour (`-L`) maps generated by **SPLAT!** may be imported into **Xastir** (X Amateur Station Tracking and Information Reporting) software by generating a georeference file using **SPLAT!**'s `--geo` switch:
 
 ```bash
-splat -t kd2bd -R 50.0 -s NJ_Cities -b NJ_Counties -geo -o map
+splat -t kd2bd -R 50.0 -s NJ_Cities -b NJ_Counties --geo -o map
 ```
 
 The georeference file generated will have the same base name as the `-o` file specified, but have a `.geo` extension, and permit proper interpretation and display of **SPLAT!**'s graphics in **Xastir** software.
 
 ## GOOGLE MAP KML FILE GENERATION
 
-Keyhole Markup Language files compatible with **Google Earth** may be generated by **SPLAT!** when performing point-to-point or regional coverage analyses by invoking the `-kml` switch:
+Keyhole Markup Language files compatible with **Google Earth** may be generated by **SPLAT!** when performing point-to-point or regional coverage analyses by invoking the `--kml` switch:
 
 ```bash
-splat -t wnjt-dt -r kd2bd -kml
+splat -t wnjt-dt -r kd2bd --kml
 ```
 
 The KML file generated will have the same filename structure as a Path Analysis Report for the transmitter and receiver site names given, except it will carry a `.kml` extension.

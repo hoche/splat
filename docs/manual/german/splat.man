@@ -5,9 +5,13 @@ splat Ein RF-\fBS\fPignal-\fBP\fPropagations-, \fBV\fPerlust- und \fBT\fPerrain-
 .B splat
 [\fIOPTIONEN\fP]
 .PP
-\fBWichtiger Hinweis (Version 2.0):\fP Ab Version 2.0 benötigen mehrbuchstabige 
-Optionen doppelte Bindestriche (\fB--\fP). Verwenden Sie beispielsweise 
-\fB--hd\fP statt \fB-hd\fP und \fB--sc\fP statt \fB-sc\fP.
+\fBWichtiger Hinweis (Version 2.0):\fP Ab Version 2.0 nehmen mehrbuchstabige 
+Optionen doppelte Bindestriche (\fB--\fP). Schreiben Sie beispielsweise 
+\fB--hd\fP und \fB--sc\fP statt \fB-hd\fP und \fB-sc\fP.
+.PP
+Die alten Formen mit einfachem Bindestrich werden weiterhin akzeptiert, 
+damit vorhandene Skripte funktionieren. Sie geben jetzt eine Warnung aus 
+und können in einer künftigen Version entfallen.
 .PP
 Für die vollständige und aktualisierte Syntax lesen Sie bitte die englische 
 Dokumentation oder verwenden Sie den Befehl:
@@ -28,7 +32,7 @@ Dokumentation oder verwenden Sie den Befehl:
 .br
 [-e \fIelevation_profile.ext\fP]
 .br
-[-h \fIheight_profile.ext\fP]
+[--height-plot \fIheight_profile.ext\fP]
 .br
 [-H \fInormalized_height_profile.ext\fP]
 .br
@@ -48,21 +52,21 @@ Dokumentation oder verwenden Sie den Befehl:
 .br
 [-R \fImaximaler Abdeckungsradius (Meilen/Kilometer) (Gleitkomma)\fP]
 .br
-[-dB \fISchwellenwert, oberhalb dessen Konturen nicht angezeigt werden\fP]
+[--db \fISchwellenwert, oberhalb dessen Konturen nicht angezeigt werden\fP]
 .br
-[-gc \fIBodengewimmel-Höhe (Fuß/Meter) (Gleitkomma)\fP]
+[--gc \fIBodengewimmel-Höhe (Fuß/Meter) (Gleitkomma)\fP]
 .br
-[-fz \fIFresnel-Zonen-Freigabeprozentsatz (Standard = 60)\fP]
+[--fz \fIFresnel-Zonen-Freigabeprozentsatz (Standard = 60)\fP]
 .br
-[-ano \fIalphanumerischer Ausgabedateiname\fP]
+[--ano \fIalphanumerischer Ausgabedateiname\fP]
 .br
-[-ani \fIalphanumerischer Eingabedateiname\fP]
+[--ani \fIalphanumerischer Eingabedateiname\fP]
 .br
-[-udt \fIbenutzerdefinierte_Terrain-Datei.dat\fP]
+[--udt \fIbenutzerdefinierte_Terrain-Datei.dat\fP]
 .br
-[-log \fIlogfile.ext\fP]
+[--log \fIlogfile.ext\fP]
 .br
-[-json]
+[--json]
 .br
 [-v \fIN\fP]
 .br
@@ -70,43 +74,43 @@ Dokumentation oder verwenden Sie den Befehl:
 .br
 [-N]
 .br
-[-nf]
+[--nf]
 .br
-[-sc]
+[--sc]
 .br
-[-dbm]
+[--dbm]
 .br
-[-ngs]
+[--ngs]
 .br
-[-jpg]
+[--jpg]
 .br
-[-ppm]
+[--ppm]
 .br
-[-tif]
+[--tif]
 .br
-[-proj \fIprojection\fP]
+[--proj \fIprojection\fP]
 .br
-[-geo]
+[--geo]
 .br
-[-kml]
+[--kml]
 .br
-[-kmz]
+[--kmz]
 .br
-[-gpsav]
+[--gpsav]
 .br
-[-itwom]
+[--itwom]
 .br
-[-imperial]
+[--imperial]
 .br
-[-maxpages \fIN\fP]
+[--maxpages \fIN\fP]
 .br
-[-sdelim \fIcharacter\fP]
+[--sdelim \fIcharacter\fP]
 .br
-[-hd]
+[--hd]
 .br
-[-st]
+[--st]
 .br
-[-msl]
+[--msl]
 .br
 .SH BESCHREIBUNG
 \fBSPLAT!\fP ist ein leistungsstarkes Tool zur Analyse der terrestrischen
@@ -347,10 +351,10 @@ Der letzte Parameter in der \fI.lrp\fP-Datei entspricht der Effektiven Strahlung
 \fBSPLAT!\fP empfangene Signalstärkeniveaus und Feldstärkeniveaus-Konturen bei der
 Durchführung von ITM-Studien. Wenn der Parameter weggelassen wird, wird stattdessen der
 Pfadverlust berechnet. Die in der \fI.lrp\fP-Datei angegebene ERP kann durch Verwendung
-des \fI-erp\fP-Befehlszeilen-Schalters von \fBSPLAT!\fP überschrieben werden. Wenn die
+des \fI--erp\fP-Befehlszeilen-Schalters von \fBSPLAT!\fP überschrieben werden. Wenn die
 \fI.lrp\fP-Datei einen ERP-Parameter enthält und die Generierung von Pfadverlust anstelle
 von Feldstärke-Konturen gewünscht wird, kann die ERP auf null gesetzt werden, indem der
-\fI-erp\fP-Schalter verwendet wird, ohne die \fI.lrp\fP-Datei bearbeiten zu müssen, um
+\fI--erp\fP-Schalter verwendet wird, ohne die \fI.lrp\fP-Datei bearbeiten zu müssen, um
 dasselbe Ergebnis zu erzielen.
 .SH STADTSTANDORTDATEIEN
 Die Namen und Standorte von Städten, Turmstandorten oder anderen interessanten Punkten
@@ -439,7 +443,7 @@ der Befehlszeilenoptionen von \fBSPLAT!\fP zurück:
 .br
      -e filename of terrain elevation graph to plot
 .br
-     -h filename of terrain height graph to plot
+     --height-plot filename of terrain height graph to plot
 .br
      -H filename of normalized terrain height graph to plot
 .br
@@ -459,70 +463,70 @@ der Befehlszeilenoptionen von \fBSPLAT!\fP zurück:
 .br
      -R modify default range for -c or -L (miles/kilometers)
 .br
-    -sc display smooth rather than quantized contour levels
+   --sc display smooth rather than quantized contour levels
 .br
-    -db threshold beyond which contours will not be displayed
+   --db threshold beyond which contours will not be displayed
 .br
-    -nf do not plot Fresnel zones in height plots
+   --nf do not plot Fresnel zones in height plots
 .br
-    -fz Fresnel zone clearance percentage (default = 60)
+   --fz Fresnel zone clearance percentage (default = 60)
 .br
-    -gc ground clutter height (feet/meters)
+   --gc ground clutter height (feet/meters)
 .br
-   -jpg when generating maps, create jpgs instead of pngs or ppms
+  --jpg when generating maps, create jpgs instead of pngs or ppms
 .br
-   -ppm when generating maps, create ppms instead of pngs or jpgs
+  --ppm when generating maps, create ppms instead of pngs or jpgs
 .br
-   -tif create geotiff instead of png or jpeg
+  --tif create geotiff instead of png or jpeg
 .br
-   -proj set projection for GDAL output (epsg:3857 or epsg:4326)
+  --proj set projection for GDAL output (epsg:3857 or epsg:4326)
 .br
-   -ngs display greyscale topography as white in images
+  --ngs display greyscale topography as white in images
 .br
-   -erp override ERP in .lrp file (Watts)
+  --erp override ERP in .lrp file (Watts)
 .br
-   -ano name of alphanumeric output file
+  --ano name of alphanumeric output file
 .br
-   -ani name of alphanumeric input file
+  --ani name of alphanumeric input file
 .br
-   -udt name of user defined terrain input file
+  --udt name of user defined terrain input file
 .br
-   -kml generate Google Earth (.kml) compatible output
+  --kml generate Google Earth (.kml) compatible output
 .br
-   -kmz generate Google Earth compressed (.kmz) output
+  --kmz generate Google Earth compressed (.kmz) output
 .br
-   -geo generate an Xastir .geo georeference file (with image output)
+  --geo generate an Xastir .geo georeference file (with image output)
 .br
-   -dbm plot signal power level contours rather than field strength
+  --dbm plot signal power level contours rather than field strength
 .br
-   -log copy command line string to this output file
+  --log copy command line string to this output file
 .br
-   -json create JSON file containing configuration
+  --json create JSON file containing configuration
 .br
        -v N verbosity level. Default is 1. Set to 0 to quiet everything.
 .br
- -gpsav preserve gnuplot temporary working files after SPLAT! execution
+ --gpsav preserve gnuplot temporary working files after SPLAT! execution
 .br
-  -itwom invoke the ITWOM model instead of using Longley-Rice
+ --itwom invoke the ITWOM model instead of using Longley-Rice
 .br
--imperial employ imperial rather than metric units for all user I/O
+--imperial employ imperial rather than metric units for all user I/O
 .br
 
--maxpages [16] Maximum Analysis Region capability: 1, 4, 9, 16, 25, 36, 49, 64
+--maxpages [16] Maximum Analysis Region capability: 1, 4, 9, 16, 25, 36, 49, 64
 .br
-  -sdelim [_] Lat and lon delimeter in SDF filenames
+ --sdelim [_] Lat and lon delimeter in SDF filenames
 .br
-     -hd Use High Definition mode (3600 ppd vs 1200 ppd). Requires SRTM-1 SDF files.
+    --hd Use High Definition mode (3600 ppd vs 1200 ppd). Requires SRTM-1 SDF files.
 .br
-     -st use a single CPU thread (classic mode)
+    --st use a single CPU thread (classic mode)
 .br
--msl assume TX and RX site altitudes are referenced from MSL instead of AGL
+--msl assume TX and RX site altitudes are referenced from MSL instead of AGL
 .br
 \fR
 Die Befehlszeilenoptionen für \fCsplat\fR und \fCsplat-hd\fR sind identisch.
 .SS High-Definition-Modus
 \fBSPLAT!\fP kann im High-Definition (HD)-Modus betrieben werden, indem der
-Befehlszeilen-Schalter \fC-hd\fR verwendet wird. Der HD-Modus bietet eine deutlich
+Befehlszeilen-Schalter \fC--hd\fR verwendet wird. Der HD-Modus bietet eine deutlich
 höhere Geländeauflösung durch Verwendung von 3600 Pixeln pro Grad statt der
 standardmäßigen 1200 Pixel pro Grad. Dies entspricht einer Auflösung von 1
 Bogensekunde gegenüber der standardmäßigen Auflösung von 3 Bogensekunden.
@@ -535,7 +539,7 @@ Bogensekunde gegenüber der standardmäßigen Auflösung von 3 Bogensekunden.
 \fBDatenanforderungen:\fP Erfordert hochauflösende SDF-Dateien, die aus
 SRTM-1-Daten mit dem Utility \fCsrtm2sdf-hd\fR generiert wurden
 .IP \(bu 3
-\fBDateinamensgebung:\fP HD-Modus-SDF-Dateien werden mit einem \fC-hd\fR-Suffix
+\fBDateinamensgebung:\fP HD-Modus-SDF-Dateien werden mit einem \fC--hd\fR-Suffix
 benannt (z.B. \fCN40W074-hd.sdf\fR oder \fCN40W074-hd.sdf.bz2\fR)
 .IP \(bu 3
 \fBSpeicherverbrauch:\fP Der HD-Modus erfordert deutlich mehr Speicher aufgrund
@@ -549,12 +553,12 @@ Standardmodus kompatibel und umgekehrt aufgrund von Auflösungsunterschieden
 .PP
 \fBBeispielverwendung:\fP
 .PP
-\fCsplat -t tx_site.qth -r rx_site.qth -hd\fR
+\fCsplat -t tx_site.qth -r rx_site.qth --hd\fR
 .PP
 \fBWichtige Hinweise:\fP
 .IP \(bu 3
-Bei Verwendung von \fC-maxpages 1\fR ist der HD-Modus erforderlich (Standardmodus
-erfordert, dass \fC-maxpages\fR mindestens 4 ist)
+Bei Verwendung von \fC--maxpages 1\fR ist der HD-Modus erforderlich (Standardmodus
+erfordert, dass \fC--maxpages\fR mindestens 4 ist)
 .IP \(bu 3
 Benutzerdefinierte Geländemerkmale im HD-Modus werden als 1 Bogensekunde groß
 interpretiert, verglichen mit 3 Bogensekunden im Standardmodus
@@ -564,10 +568,10 @@ Alle Analysetypen (Punkt-zu-Punkt, Abdeckung, Pfadverlust) werden im HD-Modus un
 Alphanumerische Ausgabedateien, die in einem Modus generiert wurden, können nicht in
 den anderen Modus importiert werden
 .PP
-Der Befehlszeilen-Schalter \fC-log\fR veranlasst, dass alle aufgerufenen Befehlszeilenoptionen
+Der Befehlszeilen-Schalter \fC--log\fR veranlasst, dass alle aufgerufenen Befehlszeilenoptionen
 in eine Datei Ihrer Wahl protokolliert werden (\fIlogfile.txt\fP):
 .PP
-\fCsplat -t tx_site -r rx_site -s nj_cities -o topo_map -log logfile.txt\fR
+\fCsplat -t tx_site -r rx_site -s nj_cities -o topo_map --log logfile.txt\fR
 .PP
 \fBSPLAT!\fP arbeitet in zwei verschiedenen Modi: \fIPunkt-zu-Punkt-Modus\fP und
 \fIBereichsvorhersage-Modus\fP. Entweder ein Sichtverbindungs- (LOS) oder ein Irregular
@@ -589,10 +593,10 @@ erkannt wurden. Wenn ein Hindernis durch Anheben der Empfangsantenne auf eine gr
 Höhe überwunden werden kann, gibt \fBSPLAT!\fP die minimale Antennenhöhe an, die für
 einen Sichtverbindungspfad zwischen den angegebenen Sender- und Empfängerstandorten
 erforderlich ist. Beachten Sie, dass metrische Einheiten (Kilometer, Meter) angegeben
-werden, es sei denn, der Schalter \fI-imperial\fP wird zu den Befehlszeilenoptionen von
+werden, es sei denn, der Schalter \fI--imperial\fP wird zu den Befehlszeilenoptionen von
 \fBSPLAT!\fP hinzugefügt:
 .PP
-\fCsplat -t tx_site.qth -r rx_site.qth -imperial\fR
+\fCsplat -t tx_site.qth -r rx_site.qth --imperial\fR
 .PP
 Wenn die Antenne erheblich angehoben werden muss, kann diese Bestimmung einige Momente
 dauern. Beachten Sie, dass die bereitgestellten Ergebnisse das \fIMinimum\fP sind, das
@@ -646,9 +650,9 @@ kein Sichtverbindungspfad existiert, und die Hindernisse können im Diagramm an 
 klar identifiziert werden.
 .PP
 Ein Diagramm, das die auf einen Sichtverbindungspfad zwischen Sender und Empfänger bezogene
-Geländehöhe veranschaulicht, kann durch Verwendung des Schalters \fI-h\fP generiert werden:
+Geländehöhe veranschaulicht, kann durch Verwendung des Schalters \fI--height-plot\fP generiert werden:
 .PP
-\fCsplat -t tx_site -r rx_site -h height_profile.png\fR
+\fCsplat -t tx_site -r rx_site --height-plot height_profile.png\fR
 .PP
 Ein auf die Sender- und Empfängerantennenhöhen normalisiertes Geländehöhendiagramm kann durch
 Verwendung des Schalters \fI-H\fP erhalten werden:
@@ -663,16 +667,16 @@ angegeben wird, bei der die Fresnel-Zone modelliert werden soll:
 .PP
 \fCsplat -t tx_site -r rx_site -f 439.250 -H normalized_height_profile.png\fR
 .PP
-Fresnel-Zonen-Freigaben außer 60% können mit dem Schalter \fI-fz\fP wie folgt angegeben werden:
+Fresnel-Zonen-Freigaben außer 60% können mit dem Schalter \fI--fz\fP wie folgt angegeben werden:
 .PP
-\fCsplat -t tx_site -r rx_site -f 439.250 -fz 75 -H height_profile2.png\fR
+\fCsplat -t tx_site -r rx_site -f 439.250 --fz 75 -H height_profile2.png\fR
 .PP
 Ein Diagramm, das ITM-Pfadverlust zeigt, kann mit dem Schalter \fI-l\fP gezeichnet werden:
 .PP
 \fCsplat -t tx_site -r rx_site -l path_loss_profile.png\fR
 .PP
-Wie zuvor zwingt das Hinzufügen des Schalters \fI-imperial\fP die Diagramme, in imperialen
-Maßeinheiten gezeichnet zu werden. Der Schalter \fI-gpsav\fP weist \fBSPLAT!\fP an, die
+Wie zuvor zwingt das Hinzufügen des Schalters \fI--imperial\fP die Diagramme, in imperialen
+Maßeinheiten gezeichnet zu werden. Der Schalter \fI--gpsav\fP weist \fBSPLAT!\fP an, die
 während der \fBSPLAT!\fP-Ausführung generierten \fBgnuplot\fP-Arbeitsdateien zu erhalten
 (anstatt zu löschen), sodass der Benutzer diese Dateien bearbeiten und \fBgnuplot\fP bei
 Bedarf erneut ausführen kann. 
@@ -739,8 +743,8 @@ Die topografische Ausgabe wird mit dem Schalter \fI-o\fP aufgerufen:
 Standardmäßig generiert \fBSPLAT!\fP Bilder im PNG-Format. Die Ausgabedateinamenerweiterung
 ist optional; wenn sie weggelassen wird, fügt \fBSPLAT!\fP die entsprechende Erweiterung
 basierend auf dem ausgewählten Bildformat (.png, .jpg, .ppm oder .tif) an. Verwenden Sie
-die Schalter \fI-ppm\fP, \fI-jpg\fP oder \fI-tif\fP, um das Ausgabeformat zu ändern. Der
-Schalter \fI-proj\fP kann mit GDAL-Formaten (-png, -tif oder -jpg) verwendet werden, um
+die Schalter \fI--ppm\fP, \fI--jpg\fP oder \fI--tif\fP, um das Ausgabeformat zu ändern. Der
+Schalter \fI--proj\fP kann mit GDAL-Formaten (-png, --tif oder --jpg) verwendet werden, um
 die Kartenprojektion festzulegen (epsg:3857 für Web Mercator oder epsg:4326 für WGS84).
 .PP
 In diesem Beispiel wird \fItopo_map.png\fP die Standorte der angegebenen Sender- und
@@ -783,17 +787,17 @@ Befehlszeilen-Schaltern ausgewählt werden. Bilder können mit beliebten Bildbet
 wie \fBxv\fP, \fBThe GIMP\fP, \fBImageMagick\fP und \fBXPaint\fP angezeigt, bearbeitet oder
 in andere Grafikformate konvertiert werden.
 .PP
-Die Option \fI-ngs\fP weist dem gesamten Gelände die Farbe Weiß zu und kann verwendet werden,
+Die Option \fI--ngs\fP weist dem gesamten Gelände die Farbe Weiß zu und kann verwendet werden,
 wenn es wünschenswert ist, eine Karte zu generieren, die frei von Gelände ist:
 .PP
-\fCsplat -t tx_site -r rx_site -b co34_d00.dat -ngs -o white_map\fR
+\fCsplat -t tx_site -r rx_site -b co34_d00.dat --ngs -o white_map\fR
 .PP
 Die resultierende Bilddatei kann mit dem Utility \fBconvert\fP von \fBImageMagick\fP in das
 PNG-Format mit transparentem Hintergrund konvertiert werden:
 .PP
 \fCconvert -transparent "#FFFFFF" white_map.png transparent_map.png\fR
 .PP
-Die Option \fI-proj\fP ermöglicht es Ihnen, die Kartenprojektion für GDAL-basierte Ausgabeformate
+Die Option \fI--proj\fP ermöglicht es Ihnen, die Kartenprojektion für GDAL-basierte Ausgabeformate
 (PNG, JPG oder GeoTIFF) anzugeben. Diese Option ist nur verfügbar, wenn GDAL-Unterstützung in
 \fBSPLAT!\fP kompiliert ist. Zwei Projektionen werden unterstützt:
 .PP
@@ -803,9 +807,9 @@ Die Option \fI-proj\fP ermöglicht es Ihnen, die Kartenprojektion für GDAL-basi
 .PP
 Beispielverwendung:
 .PP
-\fCsplat -t tx_site -L 30.0 -o coverage -tif -proj epsg:3857\fR
+\fCsplat -t tx_site -L 30.0 -o coverage --tif --proj epsg:3857\fR
 .PP
-Beachten Sie, dass die Option \fI-proj\fP nur mit GDAL-Ausgabeformaten funktioniert. Wenn sie
+Beachten Sie, dass die Option \fI--proj\fP nur mit GDAL-Ausgabeformaten funktioniert. Wenn sie
 mit PPM-Ausgabe verwendet wird, wird sie mit einer Warnmeldung ignoriert.
 .SH REGIONALE ABDECKUNGSANALYSE
 \fBSPLAT!\fP kann einen Sender- oder Relaisstandort oder ein Netzwerk von Standorten
@@ -820,7 +824,7 @@ wie folgt durchgeführt werden:
 .PP
 In diesem Beispiel generiert \fBSPLAT!\fP eine topografische Karte namens \fItx_coverage.png\fP,
 die die vorhergesagte regionale Sichtverbindungsabdeckung von \fItx_site\fP zu Empfangsstandorten
-mit Antennen 30,0 Fuß über dem Bodenniveau (AGL) veranschaulicht. Wenn der Schalter \fI-imperial\fP
+mit Antennen 30,0 Fuß über dem Bodenniveau (AGL) veranschaulicht. Wenn der Schalter \fI--imperial\fP
 verwendet wird, wird das Argument nach dem Schalter \fI-c\fP als in Fuß anstatt in Metern
 interpretiert. Der Inhalt von \fIcities.dat\fP wird auf der Karte eingezeichnet, ebenso wie
 die kartografischen Grenzen, die in der Datei \fIco34_d00.dat\fP enthalten sind.
@@ -846,7 +850,7 @@ des durchschnittlichen Geländes, berechnet in Richtung der Peilungen von 0, 45,
 \fBSPLAT!\fP kann auch Sichtverbindungs-Abdeckungsbereiche für bis zu vier separate
 Senderstandorte auf einer gemeinsamen topografischen Karte anzeigen. Zum Beispiel:
 .PP
-\fCsplat -t site1 site2 site3 site4 -c 10.0 -imperial -o network\fR
+\fCsplat -t site1 site2 site3 site4 -c 10.0 --imperial -o network\fR
 .PP
 zeichnet die regionale Sichtverbindungsabdeckung von site1, site2, site3 und site4
 basierend auf einer Empfangsantenne, die 10,0 Meter über dem Bodenniveau liegt. Eine
@@ -896,7 +900,7 @@ veranschaulicht, von \fBSPLAT!\fP generiert werden.
 .SH PFADVERLUST-ANALYSE
 Wenn der Schalter \fI-c\fP durch einen Schalter \fI-L\fP ersetzt wird, kann eine ITM-Pfadverlustkarte,
 eine Feldstärkekarte oder eine empfangene Leistungskarte für den/die angegebenen Senderstandort(e)
-generiert werden. Der generierte Analysetyp hängt von der An- oder Abwesenheit eines \fI-erp\fP-Schalters
+generiert werden. Der generierte Analysetyp hängt von der An- oder Abwesenheit eines \fI--erp\fP-Schalters
 gefolgt von einem positiven Argument (oder einem entsprechenden ERP-Eintrag in der entsprechenden
 \fI.lrp\fP-Datei) oder der An- oder Abwesenheit des \fI-dBm\fP-Schalters ab. Das folgende Beispiel
 würde eine ITM-Pfadverlustkarte generieren:
@@ -907,18 +911,18 @@ In diesem Modus generiert \fBSPLAT!\fP eine mehrfarbige Karte, die erwartete Sig
 den Bereichen um den Senderstandort veranschaulicht. Eine Legende am unteren Rand der Karte
 korreliert jede Farbe mit einem spezifischen Pfadverlustbereich in Dezibel.
 .PP
-Der Schalter \fI-db\fP ermöglicht es, einen Schwellenwert festzulegen, oberhalb dessen Konturen
+Der Schalter \fI--db\fP ermöglicht es, einen Schwellenwert festzulegen, oberhalb dessen Konturen
 nicht auf der Karte gezeichnet werden. Wenn beispielsweise ein Pfadverlust über -140 dB für die
 durchgeführte Untersuchung irrelevant ist, kann die Pfadverlustdarstellung von \fBSPLAT!\fP auf
 die Region beschränkt werden, die von der 140-dB-Dämpfungskontur begrenzt wird, wie folgt:
 .PP
-\fCsplat -t wnjt-dt -L 30.0 -s cities.dat -b co34_d00.dat -db 140 -o plot\fR
+\fCsplat -t wnjt-dt -L 30.0 -s cities.dat -b co34_d00.dat --db 140 -o plot\fR
 .PP
 Der Pfadverlust-Konturschwellenwert kann als positive oder negative Größe ausgedrückt werden.
 .PP
 Der Pfadverlust-Analysebereich kann mit dem Schalter \fI-R\fP auf eine benutzerspezifische
 Entfernung geändert werden. Das Argument muss in Kilometern (oder Meilen, wenn der Schalter
-\fI-imperial\fP verwendet wird) angegeben werden. Wenn ein Bereich breiter als die generierte
+\fI--imperial\fP verwendet wird) angegeben werden. Wenn ein Bereich breiter als die generierte
 topografische Karte angegeben wird, führt \fBSPLAT!\fP ITM-Pfadverlustberechnungen zwischen
 allen vier Ecken der Bereichsvorhersagekarte durch.
 .PP
@@ -1009,16 +1013,16 @@ zugewiesen. Wenn der Pfadverlust größer oder gleich 80 dB, aber weniger als 90
 der Region Dunkelorange (255, 128, 0) zugewiesen. Orange (255, 165, 0) wird Regionen zugewiesen,
 die einen Pfadverlust größer oder gleich 90 dB, aber weniger als 100 dB haben, und so weiter.
 Graustufen-Gelände wird jenseits der 230-dB-Pfadverlust-Kontur angezeigt. Das Hinzufügen des
-Schalters \fI-sc\fP glättet die Übergänge zwischen den angegebenen quantisierten Konturebenen.
+Schalters \fI--sc\fP glättet die Übergänge zwischen den angegebenen quantisierten Konturebenen.
 .SH FELDSTÄRKE-ANALYSE
 Wenn die effektive Strahlungsleistung (ERP) des Senders in der \fI.lrp\fP-Datei des Senders
-angegeben ist oder auf der Befehlszeile mit dem Schalter \fI-erp\fP ausgedrückt wird, werden
+angegeben ist oder auf der Befehlszeile mit dem Schalter \fI--erp\fP ausgedrückt wird, werden
 Feldstärke-Konturen erzeugt, die auf Dezibel über einem Mikrovolt pro Meter (dBuV/m) bezogen
 sind, anstatt auf Pfadverlust:
 .PP
-\fCsplat -t wnjt-dt -L 30.0 -erp 46000 -db 30 -o plot\fR
+\fCsplat -t wnjt-dt -L 30.0 --erp 46000 --db 30 -o plot\fR
 .PP
-Der Schalter \fI-db\fP kann in diesem Modus wie zuvor verwendet werden, um das Ausmaß zu
+Der Schalter \fI--db\fP kann in diesem Modus wie zuvor verwendet werden, um das Ausmaß zu
 begrenzen, in dem Feldstärke-Konturen gezeichnet werden. Beim Zeichnen von Feldstärke-Konturen
 wird das angegebene Argument jedoch als in dBuV/m ausgedrückt interpretiert.
 .PP
@@ -1167,13 +1171,13 @@ Staaten sind wie folgt:
 \fR
 .SH EMPFANGENE LEISTUNGSPEGEL-ANALYSE
 Wenn die effektive Strahlungsleistung (ERP) des Senders in der \fI.lrp\fP-Datei des Senders
-angegeben ist oder auf der Befehlszeile mit dem Schalter \fI-erp\fP ausgedrückt wird und
-der Schalter \fI-dbm\fP aufgerufen wird, werden empfangene Leistungspegel-Konturen erzeugt,
+angegeben ist oder auf der Befehlszeile mit dem Schalter \fI--erp\fP ausgedrückt wird und
+der Schalter \fI--dbm\fP aufgerufen wird, werden empfangene Leistungspegel-Konturen erzeugt,
 die auf Dezibel über einem Milliwatt (dBm) bezogen sind:
 .PP
-\fCsplat -t wnjt-dt -L 30.0 -erp 46000 -dbm -db -100 -o plot\fR
+\fCsplat -t wnjt-dt -L 30.0 --erp 46000 --dbm --db -100 -o plot\fR
 .PP
-Der Schalter \fI-db\fP kann verwendet werden, um das Ausmaß zu begrenzen, in dem empfangene
+Der Schalter \fI--db\fP kann verwendet werden, um das Ausmaß zu begrenzen, in dem empfangene
 Leistungspegel-Konturen gezeichnet werden. Beim Zeichnen von Leistungspegel-Konturen wird
 das angegebene Argument als in dBm ausgedrückt interpretiert.
 .PP
@@ -1353,9 +1357,9 @@ von 50 Meilen um einen Senderstandort bis zu einem maximalen Pfadverlust von 140
 (unter der Annahme, dass ERP nicht in der \fI.lrp\fP-Datei des Senders angegeben ist)
 unter Verwendung der folgenden Syntax generiert werden:
 .PP
-\fCsplat -t kvea -L 30.0 -R 50.0 -db 140 -ano pathloss.dat\fR
+\fCsplat -t kvea -L 30.0 -R 50.0 --db 140 --ano pathloss.dat\fR
 .PP
-Wenn ERP in der \fI.lrp\fP-Datei oder auf der Befehlszeile über den Schalter \fI-erp\fP
+Wenn ERP in der \fI.lrp\fP-Datei oder auf der Befehlszeile über den Schalter \fI--erp\fP
 angegeben ist, enthält die alphanumerische Ausgabedatei stattdessen vorhergesagte Feldwerte
 in dBuV/m. Wenn der Befehlszeilen-Schalter \fI-dBm\fP verwendet wird, enthält die alphanumerische
 Ausgabedatei empfangene Signalleistungspegel in dBm.
@@ -1437,7 +1441,7 @@ Geänderte alphanumerische Ausgabedateien können zurück in \fBSPLAT!\fP import
 um überarbeitete Abdeckungskarten zu generieren, vorausgesetzt, dass die ERP- und -dBm-Optionen
 wie beim ursprünglichen Generieren der alphanumerischen Ausgabedatei verwendet werden:
 .PP
-\fCsplat -t kvea -ani pathloss.dat -s city.dat -b county.dat -o map\fR
+\fCsplat -t kvea --ani pathloss.dat -s city.dat -b county.dat -o map\fR
 .PP
 Beachten Sie, dass alphanumerische Ausgabedateien, die von \fCsplat\fR generiert wurden, nicht
 mit \fCsplat-hd\fR verwendet werden können oder umgekehrt aufgrund der Auflösungsinkompatibilität
@@ -1499,15 +1503,15 @@ Beispiele: \fI100.0\fP, \fI30.5 m\fP, \fI150 M\fP, \fI100.0 meters\fP
 Nur positive Werte werden zum Geländemodell hinzugefügt
 .RE
 .SS Verwendung
-Eine benutzerdefinierte Terrain-Datei wird mit dem Schalter \fI-udt\fP in eine
+Eine benutzerdefinierte Terrain-Datei wird mit dem Schalter \fI--udt\fP in eine
 \fBSPLAT!\fP-Analyse importiert:
 .PP
-\fC splat -t tx_site -r rx_site -udt buildings.udt -o map\fR
+\fC splat -t tx_site -r rx_site --udt buildings.udt -o map\fR
 .PP
-Mehrere UDT-Dateien können geladen werden, indem der Schalter \fI-udt\fP mehrmals
+Mehrere UDT-Dateien können geladen werden, indem der Schalter \fI--udt\fP mehrmals
 angegeben wird:
 .PP
-\fC splat -t tx_site -r rx_site -udt buildings.udt -udt towers.udt -o map\fR
+\fC splat -t tx_site -r rx_site --udt buildings.udt --udt towers.udt -o map\fR
 .SS Beispiel-UDT-Datei
 \fC
 
@@ -1584,14 +1588,14 @@ Große UDT-Dateien können aufgrund der Duplikatprüfung Zeit zum Verarbeiten be
 .IP \(bu 3
 Merkmale, die kleiner als ein Geländepixel sind, werden durch ein einzelnes Pixel dargestellt
 .SH BODENGEWIMMEL
-Die Höhe des Bodengewimmels kann mit dem Schalter \fI-gc\fP angegeben werden:
+Die Höhe des Bodengewimmels kann mit dem Schalter \fI--gc\fP angegeben werden:
 \fC
 
-      splat -t wnjt-dt -r kd2bd -gc 30.0 -H wnjt-dt_path.png
+      splat -t wnjt-dt -r kd2bd --gc 30.0 -H wnjt-dt_path.png
 \fR
 .PP
-Der Schalter \fI-gc\fP hat die Wirkung, das gesamte Gelände um den angegebenen Betrag in
-Metern (oder Fuß, wenn der Schalter \fI-imperial\fP aufgerufen wird) anzuheben, außer über
+Der Schalter \fI--gc\fP hat die Wirkung, das gesamte Gelände um den angegebenen Betrag in
+Metern (oder Fuß, wenn der Schalter \fI--imperial\fP aufgerufen wird) anzuheben, außer über
 Bereichen auf Meereshöhe und an den Sende- und Empfangsantennenstandorten.
 .SH EINFACHE TOPOGRAFISCHE KARTENGENERIERUNG
 In bestimmten Situationen kann es wünschenswert sein, eine topografische Karte einer Region
@@ -1614,7 +1618,7 @@ verwendet werden:
 \fCsplat -t tx_site -R 50.0 -s NJ_Cities -b NJ_Counties -o topo_map\fR
 .PP
 wobei -R den minimalen Radius der Karte in Kilometern (oder Meilen, wenn der Schalter
-\fI-imperial\fP verwendet wird) angibt. Beachten Sie, dass der tx_site-Name und -Standort
+\fI--imperial\fP verwendet wird) angibt. Beachten Sie, dass der tx_site-Name und -Standort
 in diesem Beispiel nicht angezeigt werden. Wenn die Anzeige dieser Informationen gewünscht
 wird, erstellen Sie einfach eine \fBSPLAT!\fP-Stadtdatei (Option \fI-s\fP) und fügen Sie sie
 zur Liste der oben gezeigten Befehlszeilenoptionen hinzu.
@@ -1626,9 +1630,9 @@ Arbeitsverzeichnis geschrieben.
 Topografische, Abdeckungs- (\fI-c\fP) und Pfadverlust-Kontur- (\fI-L\fP) Karten, die von
 \fBSPLAT!\fP generiert werden, können in die Software \fBXastir\fP (X Amateur Station Tracking
 and Information Reporting) importiert werden, indem eine Georeferenz-Datei mit dem Schalter
-\fI-geo\fP von \fBSPLAT!\fP generiert wird:
+\fI--geo\fP von \fBSPLAT!\fP generiert wird:
 .PP
-\fCsplat -t kd2bd -R 50.0 -s NJ_Cities -b NJ_Counties -geo -o map\fR
+\fCsplat -t kd2bd -R 50.0 -s NJ_Cities -b NJ_Counties --geo -o map\fR
 .PP
 Die generierte Georeferenz-Datei hat denselben Basisnamen wie die angegebene \fI-o\fP-Datei,
 hat aber eine \fI .geo\fP-Erweiterung und ermöglicht die ordnungsgemäße Interpretation und
@@ -1636,9 +1640,9 @@ Anzeige der Grafiken von \fBSPLAT!\fP in der \fBXastir\fP-Software.
 .SH GOOGLE MAP KML-DATEIGENERIERUNG
 Keyhole Markup Language-Dateien, die mit \fBGoogle Earth\fP kompatibel sind, können von
 \fBSPLAT!\fP generiert werden, wenn Punkt-zu-Punkt- oder regionale Abdeckungsanalysen
-durchgeführt werden, indem der Schalter \fI-kml\fP aufgerufen wird:
+durchgeführt werden, indem der Schalter \fI--kml\fP aufgerufen wird:
 .PP
-\fCsplat -t wnjt-dt -r kd2bd -kml\fR
+\fCsplat -t wnjt-dt -r kd2bd --kml\fR
 .PP
 Die generierte KML-Datei hat dieselbe Dateinamenstruktur wie ein Pfadanalysebericht für
 die angegebenen Sender- und Empfängerstandortnamen, außer dass sie eine \fI .kml\fP-Erweiterung

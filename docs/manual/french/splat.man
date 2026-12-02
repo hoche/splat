@@ -6,8 +6,12 @@ splat Un outil d'analyse de \fBp\fPropagation de \fBs\fPignal RF, de \fBp\fPerte
 [\fIOPTIONS\fP]
 .PP
 \fBNote importante (Version 2.0):\fP À partir de la version 2.0, les options 
-multi-caractères nécessitent des doubles tirets (\fB--\fP). Par exemple, 
-utilisez \fB--hd\fP au lieu de \fB-hd\fP, et \fB--sc\fP au lieu de \fB-sc\fP.
+multi-caractères prennent des doubles tirets (\fB--\fP). Par exemple, 
+écrivez \fB--hd\fP et \fB--sc\fP, et non \fB-hd\fP et \fB-sc\fP.
+.PP
+Les anciennes formes à tiret simple restent acceptées afin que les scripts 
+existants continuent de fonctionner. Elles affichent désormais un 
+avertissement et pourront être supprimées dans une version future.
 .PP
 Pour la syntaxe complète et mise à jour, veuillez consulter la documentation 
 anglaise ou utiliser la commande:
@@ -28,7 +32,7 @@ anglaise ou utiliser la commande:
 .br
 [-e \fIelevation_profile.ext\fP]
 .br
-[-h \fIheight_profile.ext\fP]
+[--height-plot \fIheight_profile.ext\fP]
 .br
 [-H \fInormalized_height_profile.ext\fP]
 .br
@@ -48,21 +52,21 @@ anglaise ou utiliser la commande:
 .br
 [-R \fIrayon de couverture maximum (miles/kilomètres) (flottant)\fP]
 .br
-[-dB \fIseuil au-delà duquel les contours ne seront pas affichés\fP]
+[--db \fIseuil au-delà duquel les contours ne seront pas affichés\fP]
 .br
-[-gc \fIhauteur du fouillis de sol (pieds/mètres) (flottant)\fP]
+[--gc \fIhauteur du fouillis de sol (pieds/mètres) (flottant)\fP]
 .br
-[-fz \fIpourcentage de dégagement de la zone de Fresnel (par défaut = 60)\fP]
+[--fz \fIpourcentage de dégagement de la zone de Fresnel (par défaut = 60)\fP]
 .br
-[-ano \fInom_fichier_sortie_alphabétique\fP]
+[--ano \fInom_fichier_sortie_alphabétique\fP]
 .br
-[-ani \fInom_fichier_entrée_alphabétique\fP]
+[--ani \fInom_fichier_entrée_alphabétique\fP]
 .br
-[-udt \fIfichier_terrain_défini_par_utilisateur.dat\fP]
+[--udt \fIfichier_terrain_défini_par_utilisateur.dat\fP]
 .br
-[-log \fIlogfile.ext\fP]
+[--log \fIlogfile.ext\fP]
 .br
-[-json]
+[--json]
 .br
 [-v \fIN\fP]
 .br
@@ -70,43 +74,43 @@ anglaise ou utiliser la commande:
 .br
 [-N]
 .br
-[-nf]
+[--nf]
 .br
-[-sc]
+[--sc]
 .br
-[-dbm]
+[--dbm]
 .br
-[-ngs]
+[--ngs]
 .br
-[-jpg]
+[--jpg]
 .br
-[-ppm]
+[--ppm]
 .br
-[-tif]
+[--tif]
 .br
-[-proj \fIprojection\fP]
+[--proj \fIprojection\fP]
 .br
-[-geo]
+[--geo]
 .br
-[-kml]
+[--kml]
 .br
-[-kmz]
+[--kmz]
 .br
-[-gpsav]
+[--gpsav]
 .br
-[-itwom]
+[--itwom]
 .br
-[-imperial]
+[--imperial]
 .br
-[-maxpages \fIN\fP]
+[--maxpages \fIN\fP]
 .br
-[-sdelim \fIcharacter\fP]
+[--sdelim \fIcharacter\fP]
 .br
-[-hd]
+[--hd]
 .br
-[-st]
+[--st]
 .br
-[-msl]
+[--msl]
 .br
 .SH DESCRIPTION
 \fBSPLAT!\fP est un outil puissant d'analyse de propagation RF terrestre et de terrain
@@ -352,10 +356,10 @@ Le dernier paramètre du fichier \fI.lrp\fP correspond à la Puissance Rayonnée
 \fBSPLAT!\fP calculera les niveaux de force de signal reçu et les contours de niveau de
 force de champ lors de l'exécution d'études ITM. Si le paramètre est omis, la perte de
 trajet est calculée à la place. L'ERP fournie dans le fichier \fI.lrp\fP peut être
-surchargée en utilisant l'interrupteur de ligne de commande \fI-erp\fP de \fBSPLAT!\fP.
+surchargée en utilisant l'interrupteur de ligne de commande \fI--erp\fP de \fBSPLAT!\fP.
 Si le fichier \fI.lrp\fP contient un paramètre ERP et que la génération de perte de
 trajet plutôt que de contours de force de champ est souhaitée, l'ERP peut être assignée
-à zéro en utilisant l'interrupteur \fI-erp\fP sans avoir à modifier le fichier \fI.lrp\fP
+à zéro en utilisant l'interrupteur \fI--erp\fP sans avoir à modifier le fichier \fI.lrp\fP
 pour accomplir le même résultat.
 .SH FICHIERS D'EMPLACEMENT DE VILLE
 Les noms et emplacements des villes, sites de tours, ou autres points d'intérêt
@@ -444,7 +448,7 @@ la ligne de commande retournera un résumé des options de ligne de commande de 
 .br
      -e filename of terrain elevation graph to plot
 .br
-     -h filename of terrain height graph to plot
+     --height-plot filename of terrain height graph to plot
 .br
      -H filename of normalized terrain height graph to plot
 .br
@@ -464,70 +468,70 @@ la ligne de commande retournera un résumé des options de ligne de commande de 
 .br
      -R modify default range for -c or -L (miles/kilometers)
 .br
-    -sc display smooth rather than quantized contour levels
+   --sc display smooth rather than quantized contour levels
 .br
-    -db threshold beyond which contours will not be displayed
+   --db threshold beyond which contours will not be displayed
 .br
-    -nf do not plot Fresnel zones in height plots
+   --nf do not plot Fresnel zones in height plots
 .br
-    -fz Fresnel zone clearance percentage (default = 60)
+   --fz Fresnel zone clearance percentage (default = 60)
 .br
-    -gc ground clutter height (feet/meters)
+   --gc ground clutter height (feet/meters)
 .br
-   -jpg when generating maps, create jpgs instead of pngs or ppms
+  --jpg when generating maps, create jpgs instead of pngs or ppms
 .br
-   -ppm when generating maps, create ppms instead of pngs or jpgs
+  --ppm when generating maps, create ppms instead of pngs or jpgs
 .br
-   -tif create geotiff instead of png or jpeg
+  --tif create geotiff instead of png or jpeg
 .br
-   -proj set projection for GDAL output (epsg:3857 or epsg:4326)
+  --proj set projection for GDAL output (epsg:3857 or epsg:4326)
 .br
-   -ngs display greyscale topography as white in images
+  --ngs display greyscale topography as white in images
 .br
-   -erp override ERP in .lrp file (Watts)
+  --erp override ERP in .lrp file (Watts)
 .br
-   -ano name of alphanumeric output file
+  --ano name of alphanumeric output file
 .br
-   -ani name of alphanumeric input file
+  --ani name of alphanumeric input file
 .br
-   -udt name of user defined terrain input file
+  --udt name of user defined terrain input file
 .br
-   -kml generate Google Earth (.kml) compatible output
+  --kml generate Google Earth (.kml) compatible output
 .br
-   -kmz generate Google Earth compressed (.kmz) output
+  --kmz generate Google Earth compressed (.kmz) output
 .br
-   -geo generate an Xastir .geo georeference file (with image output)
+  --geo generate an Xastir .geo georeference file (with image output)
 .br
-   -dbm plot signal power level contours rather than field strength
+  --dbm plot signal power level contours rather than field strength
 .br
-   -log copy command line string to this output file
+  --log copy command line string to this output file
 .br
-   -json create JSON file containing configuration
+  --json create JSON file containing configuration
 .br
        -v N verbosity level. Default is 1. Set to 0 to quiet everything.
 .br
- -gpsav preserve gnuplot temporary working files after SPLAT! execution
+ --gpsav preserve gnuplot temporary working files after SPLAT! execution
 .br
-  -itwom invoke the ITWOM model instead of using Longley-Rice
+ --itwom invoke the ITWOM model instead of using Longley-Rice
 .br
--imperial employ imperial rather than metric units for all user I/O
+--imperial employ imperial rather than metric units for all user I/O
 .br
 
--maxpages [16] Maximum Analysis Region capability: 1, 4, 9, 16, 25, 36, 49, 64
+--maxpages [16] Maximum Analysis Region capability: 1, 4, 9, 16, 25, 36, 49, 64
 .br
-  -sdelim [_] Lat and lon delimeter in SDF filenames
+ --sdelim [_] Lat and lon delimeter in SDF filenames
 .br
-     -hd Use High Definition mode (3600 ppd vs 1200 ppd). Requires SRTM-1 SDF files.
+    --hd Use High Definition mode (3600 ppd vs 1200 ppd). Requires SRTM-1 SDF files.
 .br
-     -st use a single CPU thread (classic mode)
+    --st use a single CPU thread (classic mode)
 .br
--msl assume TX and RX site altitudes are referenced from MSL instead of AGL
+--msl assume TX and RX site altitudes are referenced from MSL instead of AGL
 .br
 \fR
 Les options de ligne de commande pour \fCsplat\fR et \fCsplat-hd\fR sont identiques.
 .SS Mode Haute Définition
 \fBSPLAT!\fP peut fonctionner en mode Haute Définition (HD) en utilisant l'interrupteur
-de ligne de commande \fC-hd\fR. Le mode HD fournit une résolution de terrain nettement
+de ligne de commande \fC--hd\fR. Le mode HD fournit une résolution de terrain nettement
 plus élevée en utilisant 3600 pixels par degré au lieu des 1200 pixels par degré standard.
 Cela correspond à une résolution de 1 seconde d'arc par rapport à la résolution standard
 de 3 secondes d'arc.
@@ -540,7 +544,7 @@ de 3 secondes d'arc.
 \fBExigences de données :\fP Nécessite des fichiers SDF haute résolution générés à partir
 de données SRTM-1 en utilisant l'utilitaire \fCsrtm2sdf-hd\fR
 .IP \(bu 3
-\fBNommage des fichiers :\fP Les fichiers SDF du mode HD sont nommés avec un suffixe \fC-hd\fR
+\fBNommage des fichiers :\fP Les fichiers SDF du mode HD sont nommés avec un suffixe \fC--hd\fR
 (par exemple, \fCN40W074-hd.sdf\fR ou \fCN40W074-hd.sdf.bz2\fR)
 .IP \(bu 3
 \fBUtilisation de la mémoire :\fP Le mode HD nécessite significativement plus de mémoire
@@ -554,12 +558,12 @@ standard et vice versa en raison des différences de résolution
 .PP
 \fBExemple d'utilisation :\fP
 .PP
-\fCsplat -t tx_site.qth -r rx_site.qth -hd\fR
+\fCsplat -t tx_site.qth -r rx_site.qth --hd\fR
 .PP
 \fBNotes importantes :\fP
 .IP \(bu 3
-Lors de l'utilisation de \fC-maxpages 1\fR, le mode HD est requis (le mode standard nécessite
-que \fC-maxpages\fR soit au moins 4)
+Lors de l'utilisation de \fC--maxpages 1\fR, le mode HD est requis (le mode standard nécessite
+que \fC--maxpages\fR soit au moins 4)
 .IP \(bu 3
 Les caractéristiques de terrain définies par l'utilisateur en mode HD sont interprétées comme
 étant de 1 seconde d'arc en taille, comparé à 3 secondes d'arc en mode standard
@@ -568,10 +572,10 @@ Tous les types d'analyse (point-à-point, couverture, perte de trajet) sont pris
 .IP \(bu 3
 Les fichiers de sortie alphanumériques générés dans un mode ne peuvent pas être importés dans l'autre mode
 .PP
-L'interrupteur de ligne de commande \fC-log\fR provoque l'enregistrement de toutes les options
+L'interrupteur de ligne de commande \fC--log\fR provoque l'enregistrement de toutes les options
 de ligne de commande invoquées dans un fichier de votre choix (\fIlogfile.txt\fP) :
 .PP
-\fCsplat -t tx_site -r rx_site -s nj_cities -o topo_map -log logfile.txt\fR
+\fCsplat -t tx_site -r rx_site -s nj_cities -o topo_map --log logfile.txt\fR
 .PP
 \fBSPLAT!\fP fonctionne en deux modes distincts : \fImode point-à-point\fP et \fImode de
 prédiction de zone\fP. Soit un modèle de propagation en visibilité directe (LOS) soit un
@@ -593,9 +597,9 @@ directe. Si une obstruction peut être dégagée en élevant l'antenne de récep
 altitude plus grande, \fBSPLAT!\fP indiquera la hauteur d'antenne minimale requise pour
 qu'un trajet en visibilité directe existe entre les emplacements émetteur et récepteur
 spécifiés. Notez que les unités métriques (kilomètres, mètres) sont spécifiées sauf si
-l'interrupteur \fI-imperial\fP est ajouté aux options de ligne de commande de \fBSPLAT!\fP :
+l'interrupteur \fI--imperial\fP est ajouté aux options de ligne de commande de \fBSPLAT!\fP :
 .PP
-\fCsplat -t tx_site.qth -r rx_site.qth -imperial\fR
+\fCsplat -t tx_site.qth -r rx_site.qth --imperial\fR
 .PP
 Si l'antenne doit être élevée d'une quantité significative, cette détermination peut prendre
 quelques instants. Notez que les résultats fournis sont le \fIminimum\fP nécessaire pour qu'un
@@ -653,9 +657,9 @@ données, et les obstructions peuvent être clairement identifiées sur le graph
 point(s) d'intersection.
 .PP
 Un graphique illustrant la hauteur de terrain référencée à un trajet en visibilité directe
-entre l'émetteur et le récepteur peut être généré en utilisant l'interrupteur \fI-h\fP :
+entre l'émetteur et le récepteur peut être généré en utilisant l'interrupteur \fI--height-plot\fP :
 .PP
-\fCsplat -t tx_site -r rx_site -h height_profile.png\fR
+\fCsplat -t tx_site -r rx_site --height-plot height_profile.png\fR
 .PP
 Un tracé de hauteur de terrain normalisé aux hauteurs d'antenne émetteur et récepteur
 peut être obtenu en utilisant l'interrupteur \fI-H\fP :
@@ -671,17 +675,17 @@ une fréquence (en MHz) à laquelle la zone de Fresnel devrait être modélisée
 \fCsplat -t tx_site -r rx_site -f 439.250 -H normalized_height_profile.png\fR
 .PP
 Les dégagements de zone de Fresnel autres que 60% peuvent être spécifiés en utilisant
-l'interrupteur \fI-fz\fP comme suit :
+l'interrupteur \fI--fz\fP comme suit :
 .PP
-\fCsplat -t tx_site -r rx_site -f 439.250 -fz 75 -H height_profile2.png\fR
+\fCsplat -t tx_site -r rx_site -f 439.250 --fz 75 -H height_profile2.png\fR
 .PP
 Un graphique montrant la perte de trajet ITM peut être tracé en utilisant l'interrupteur
 \fI-l\fP :
 .PP
 \fCsplat -t tx_site -r rx_site -l path_loss_profile.png\fR
 .PP
-Comme auparavant, l'ajout de l'interrupteur \fI-imperial\fP force les graphiques à être
-tracés en utilisant des unités de mesure impériales. L'interrupteur \fI-gpsav\fP indique
+Comme auparavant, l'ajout de l'interrupteur \fI--imperial\fP force les graphiques à être
+tracés en utilisant des unités de mesure impériales. L'interrupteur \fI--gpsav\fP indique
 à \fBSPLAT!\fP de préserver (plutôt que de supprimer) les fichiers de travail \fBgnuplot\fP
 générés pendant l'exécution de \fBSPLAT!\fP, permettant à l'utilisateur d'éditer ces fichiers
 et de réexécuter \fBgnuplot\fP si désiré. 
@@ -749,9 +753,9 @@ La sortie topographique est invoquée en utilisant l'interrupteur \fI-o\fP :
 .PP
 Par défaut, \fBSPLAT!\fP génère des images au format PNG. L'extension du nom de fichier de
 sortie est optionnelle ; si omise, \fBSPLAT!\fP ajoutera l'extension appropriée basée sur
-le format d'image sélectionné (.png, .jpg, .ppm, ou .tif). Utilisez les interrupteurs \fI-ppm\fP,
-\fI-jpg\fP, ou \fI-tif\fP pour changer le format de sortie. L'interrupteur \fI-proj\fP peut
-être utilisé avec les formats GDAL (-png, -tif, ou -jpg) pour définir la projection de la
+le format d'image sélectionné (.png, .jpg, .ppm, ou .tif). Utilisez les interrupteurs \fI--ppm\fP,
+\fI--jpg\fP, ou \fI--tif\fP pour changer le format de sortie. L'interrupteur \fI--proj\fP peut
+être utilisé avec les formats GDAL (-png, --tif, ou --jpg) pour définir la projection de la
 carte (epsg:3857 pour Web Mercator ou epsg:4326 pour WGS84).
 .PP
 Dans cet exemple, \fItopo_map.png\fP illustrera les emplacements des sites émetteur et récepteur
@@ -794,17 +798,17 @@ les interrupteurs de ligne de commande appropriés. Les images peuvent être vis
 ou converties vers d'autres formats graphiques par des applications populaires de visualisation
 d'images telles que \fBxv\fP, \fBThe GIMP\fP, \fBImageMagick\fP, et \fBXPaint\fP.
 .PP
-L'option \fI-ngs\fP assigne tout le terrain à la couleur blanche, et peut être utilisée lorsqu'il
+L'option \fI--ngs\fP assigne tout le terrain à la couleur blanche, et peut être utilisée lorsqu'il
 est souhaitable de générer une carte qui est dépourvue de terrain :
 .PP
-\fCsplat -t tx_site -r rx_site -b co34_d00.dat -ngs -o white_map\fR
+\fCsplat -t tx_site -r rx_site -b co34_d00.dat --ngs -o white_map\fR
 .PP
 Le fichier image résultant peut être converti au format PNG avec un fond transparent en utilisant
 l'utilitaire \fBconvert\fP de \fBImageMagick\fP :
 .PP
 \fCconvert -transparent "#FFFFFF" white_map.png transparent_map.png\fR
 .PP
-L'option \fI-proj\fP vous permet de spécifier la projection de carte pour les formats de sortie
+L'option \fI--proj\fP vous permet de spécifier la projection de carte pour les formats de sortie
 basés sur GDAL (PNG, JPG, ou GeoTIFF). Cette option n'est disponible que lorsque le support GDAL
 est compilé dans \fBSPLAT!\fP. Deux projections sont prises en charge :
 .PP
@@ -814,9 +818,9 @@ est compilé dans \fBSPLAT!\fP. Deux projections sont prises en charge :
 .PP
 Exemple d'utilisation :
 .PP
-\fCsplat -t tx_site -L 30.0 -o coverage -tif -proj epsg:3857\fR
+\fCsplat -t tx_site -L 30.0 -o coverage --tif --proj epsg:3857\fR
 .PP
-Notez que l'option \fI-proj\fP ne fonctionne qu'avec les formats de sortie GDAL. Si utilisée
+Notez que l'option \fI--proj\fP ne fonctionne qu'avec les formats de sortie GDAL. Si utilisée
 avec une sortie PPM, elle sera ignorée avec un message d'avertissement.
 .SH ANALYSE DE COUVERTURE RÉGIONALE
 \fBSPLAT!\fP peut analyser un site émetteur ou répéteur, ou un réseau
@@ -834,7 +838,7 @@ Dans cet exemple, \fBSPLAT!\fP génère une carte topographique appelée
 \fItx_coverage.png\fP qui illustre la couverture régionale en visibilité
 directe prédite de \fItx_site\fP vers les emplacements de réception ayant
 des antennes à 30,0 pieds au-dessus du niveau du sol (AGL). Si l'interrupteur
-\fI-imperial\fP est utilisé, l'argument suivant l'interrupteur \fI-c\fP est
+\fI--imperial\fP est utilisé, l'argument suivant l'interrupteur \fI-c\fP est
 interprété comme étant en pieds plutôt qu'en mètres. Le contenu de \fIcities.dat\fP
 est tracé sur la carte, ainsi que les limites cartographiques contenues dans le
 fichier \fIco34_d00.dat\fP.
@@ -862,7 +866,7 @@ vers les relèvements de 0, 45, 90, 135, 180, 225, 270 et 315 degrés d'azimut.
 pour jusqu'à quatre sites émetteurs séparés sur une carte topographique commune.
 Par exemple :
 .PP
-\fCsplat -t site1 site2 site3 site4 -c 10.0 -imperial -o network\fR
+\fCsplat -t site1 site2 site3 site4 -c 10.0 --imperial -o network\fR
 .PP
 trace la couverture régionale en visibilité directe de site1, site2, site3,
 et site4 basée sur une antenne de réception située à 10,0 mètres au-dessus
@@ -914,7 +918,7 @@ seule tour peut être générée par \fBSPLAT!\fP.
 Si l'interrupteur \fI-c\fP est remplacé par un interrupteur \fI-L\fP, une carte
 de perte de trajet ITM, une carte de force de champ, ou une carte de puissance reçue
 pour le(s) site(s) émetteur(s) spécifié(s) peut être générée. Le type d'analyse
-généré dépend de la présence ou de l'absence d'un interrupteur \fI-erp\fP suivi
+généré dépend de la présence ou de l'absence d'un interrupteur \fI--erp\fP suivi
 d'un argument à valeur positive (ou entrée ERP équivalente dans le fichier \fI.lrp\fP
 approprié), ou de la présence ou de l'absence de l'interrupteur \fI-dBm\fP. L'exemple
 suivant générerait une carte de perte de trajet ITM :
@@ -925,20 +929,20 @@ Dans ce mode, \fBSPLAT!\fP génère une carte multicolore illustrant les niveaux
 signal attendus dans les zones entourant le site émetteur. Une légende en bas de la
 carte corrèle chaque couleur avec une plage de perte de trajet spécifique en décibels.
 .PP
-L'interrupteur \fI-db\fP permet de définir un seuil au-delà duquel les contours ne
+L'interrupteur \fI--db\fP permet de définir un seuil au-delà duquel les contours ne
 seront pas tracés sur la carte. Par exemple, si une perte de trajet au-delà de -140 dB
 est sans importance pour l'étude en cours, le tracé de perte de trajet de \fBSPLAT!\fP
 peut être contraint à la région délimitée par le contour d'atténuation de 140 dB comme
 suit :
 .PP
-\fCsplat -t wnjt-dt -L 30.0 -s cities.dat -b co34_d00.dat -db 140 -o plot\fR
+\fCsplat -t wnjt-dt -L 30.0 -s cities.dat -b co34_d00.dat --db 140 -o plot\fR
 .PP
 Le seuil de contour de perte de trajet peut être exprimé comme une quantité positive
 ou négative.
 .PP
 La plage d'analyse de perte de trajet peut être modifiée à une distance spécifique à
 l'utilisateur en utilisant l'interrupteur \fI-R\fP. L'argument doit être donné en
-kilomètres (ou en miles si l'interrupteur \fI-imperial\fP est utilisé). Si une plage
+kilomètres (ou en miles si l'interrupteur \fI--imperial\fP est utilisé). Si une plage
 plus large que la carte topographique générée est spécifiée, \fBSPLAT!\fP effectuera
 des calculs de perte de trajet ITM entre les quatre coins de la carte de prédiction
 de zone.
@@ -1034,16 +1038,16 @@ inférieure à 90 dB, alors Orange Foncé (255, 128, 0) est assigné à la régi
 (255, 165, 0) est assigné aux régions ayant une perte de trajet supérieure ou égale
 à 90 dB, mais inférieure à 100 dB, et ainsi de suite. Le terrain en niveaux de gris
 est affiché au-delà du contour de perte de trajet de 230 dB. L'ajout de l'interrupteur
-\fI-sc\fP lissera les transitions entre les niveaux de contour quantifiés spécifiés.
+\fI--sc\fP lissera les transitions entre les niveaux de contour quantifiés spécifiés.
 .SH ANALYSE DE FORCE DE CHAMP
 Si la puissance rayonnée effective (ERP) de l'émetteur est spécifiée dans le fichier
 \fI.lrp\fP de l'émetteur, ou exprimée sur la ligne de commande en utilisant l'interrupteur
-\fI-erp\fP, des contours de force de champ référencés en décibels sur un microvolt par
+\fI--erp\fP, des contours de force de champ référencés en décibels sur un microvolt par
 mètre (dBuV/m) plutôt que la perte de trajet sont produits :
 .PP
-\fCsplat -t wnjt-dt -L 30.0 -erp 46000 -db 30 -o plot\fR
+\fCsplat -t wnjt-dt -L 30.0 --erp 46000 --db 30 -o plot\fR
 .PP
-L'interrupteur \fI-db\fP peut être utilisé dans ce mode comme auparavant pour limiter
+L'interrupteur \fI--db\fP peut être utilisé dans ce mode comme auparavant pour limiter
 l'étendue à laquelle les contours de force de champ sont tracés. Lors du tracé des
 contours de force de champ, cependant, l'argument donné est interprété comme étant
 exprimé en dBuV/m.
@@ -1195,12 +1199,12 @@ courants aux États-Unis sont les suivants :
 .SH ANALYSE DE NIVEAU DE PUISSANCE REÇUE
 Si la puissance rayonnée effective (ERP) de l'émetteur est spécifiée dans le fichier
 \fI.lrp\fP de l'émetteur, ou exprimée sur la ligne de commande en utilisant l'interrupteur
-\fI-erp\fP, et que l'interrupteur \fI-dbm\fP est invoqué, des contours de niveau de puissance
+\fI--erp\fP, et que l'interrupteur \fI--dbm\fP est invoqué, des contours de niveau de puissance
 reçue référencés en décibels sur un milliwatt (dBm) sont produits :
 .PP
-\fCsplat -t wnjt-dt -L 30.0 -erp 46000 -dbm -db -100 -o plot\fR
+\fCsplat -t wnjt-dt -L 30.0 --erp 46000 --dbm --db -100 -o plot\fR
 .PP
-L'interrupteur \fI-db\fP peut être utilisé pour limiter l'étendue à laquelle les contours
+L'interrupteur \fI--db\fP peut être utilisé pour limiter l'étendue à laquelle les contours
 de niveau de puissance reçue sont tracés. Lors du tracé des contours de niveau de puissance,
 l'argument donné est interprété comme étant exprimé en dBm.
 .PP
@@ -1382,10 +1386,10 @@ sol sur un rayon de 50 miles entourant un site émetteur jusqu'à une perte de t
 de 140 dB (en supposant que l'ERP n'est pas spécifiée dans le fichier \fI.lrp\fP de l'émetteur)
 en utilisant la syntaxe suivante :
 .PP
-\fCsplat -t kvea -L 30.0 -R 50.0 -db 140 -ano pathloss.dat\fR
+\fCsplat -t kvea -L 30.0 -R 50.0 --db 140 --ano pathloss.dat\fR
 .PP
 Si l'ERP est spécifiée dans le fichier \fI.lrp\fP ou sur la ligne de commande via l'interrupteur
-\fI-erp\fP, le fichier de sortie alphanumérique contiendra plutôt des valeurs de champ prédites
+\fI--erp\fP, le fichier de sortie alphanumérique contiendra plutôt des valeurs de champ prédites
 en dBuV/m. Si l'interrupteur de ligne de commande \fI-dBm\fP est utilisé, alors le fichier de
 sortie alphanumérique contiendra les niveaux de puissance de signal reçu en dBm.
 .PP
@@ -1467,7 +1471,7 @@ pour générer des cartes de couverture révisées à condition que les options 
 utilisées comme elles l'étaient lorsque le fichier de sortie alphanumérique a été généré
 originalement :
 .PP
-\fCsplat -t kvea -ani pathloss.dat -s city.dat -b county.dat -o map\fR
+\fCsplat -t kvea --ani pathloss.dat -s city.dat -b county.dat -o map\fR
 .PP
 Notez que les fichiers de sortie alphanumériques générés par \fCsplat\fR ne peuvent pas être
 utilisés avec \fCsplat-hd\fR, ou vice versa en raison de l'incompatibilité de résolution entre
@@ -1530,14 +1534,14 @@ Seules les valeurs positives sont ajoutées au modèle de terrain
 .RE
 .SS Utilisation
 Un fichier de terrain défini par l'utilisateur est importé dans une analyse \fBSPLAT!\fP
-en utilisant l'interrupteur \fI-udt\fP :
+en utilisant l'interrupteur \fI--udt\fP :
 .PP
-\fC splat -t tx_site -r rx_site -udt buildings.udt -o map\fR
+\fC splat -t tx_site -r rx_site --udt buildings.udt -o map\fR
 .PP
-Plusieurs fichiers UDT peuvent être chargés en spécifiant l'interrupteur \fI-udt\fP
+Plusieurs fichiers UDT peuvent être chargés en spécifiant l'interrupteur \fI--udt\fP
 plusieurs fois :
 .PP
-\fC splat -t tx_site -r rx_site -udt buildings.udt -udt towers.udt -o map\fR
+\fC splat -t tx_site -r rx_site --udt buildings.udt --udt towers.udt -o map\fR
 .SS Exemple de fichier UDT
 \fC
 
@@ -1613,14 +1617,14 @@ Les fichiers UDT volumineux peuvent prendre du temps à traiter en raison de la 
 .IP \(bu 3
 Les caractéristiques plus petites qu'un pixel de terrain seront représentées par un seul pixel
 .SH FOUILLIS DE SOL
-La hauteur du fouillis de sol peut être spécifiée en utilisant l'interrupteur \fI-gc\fP :
+La hauteur du fouillis de sol peut être spécifiée en utilisant l'interrupteur \fI--gc\fP :
 \fC
 
-      splat -t wnjt-dt -r kd2bd -gc 30.0 -H wnjt-dt_path.png
+      splat -t wnjt-dt -r kd2bd --gc 30.0 -H wnjt-dt_path.png
 \fR
 .PP
-L'interrupteur \fI-gc\fP a l'effet d'élever le terrain global de la quantité spécifiée
-en mètres (ou en pieds si l'interrupteur \fI-imperial\fP est invoqué), sauf sur les zones
+L'interrupteur \fI--gc\fP a l'effet d'élever le terrain global de la quantité spécifiée
+en mètres (ou en pieds si l'interrupteur \fI--imperial\fP est invoqué), sauf sur les zones
 au niveau de la mer et aux emplacements des antennes émettrice et réceptrice.
 .SH GÉNÉRATION SIMPLE DE CARTE TOPOGRAPHIQUE
 Dans certaines situations, il peut être souhaitable de générer une carte topographique
@@ -1642,7 +1646,7 @@ est souhaitée à la place, une commande similaire à la suivante peut être uti
 \fCsplat -t tx_site -R 50.0 -s NJ_Cities -b NJ_Counties -o topo_map\fR
 .PP
 où -R spécifie le rayon minimum de la carte en kilomètres (ou en miles si l'interrupteur
-\fI-imperial\fP est utilisé). Notez que le nom et l'emplacement de tx_site ne sont pas
+\fI--imperial\fP est utilisé). Notez que le nom et l'emplacement de tx_site ne sont pas
 affichés dans cet exemple. Si l'affichage de ces informations est souhaité, créez simplement
 un fichier de ville \fBSPLAT!\fP (option \fI-s\fP) et ajoutez-le à la liste des options de
 ligne de commande illustrées ci-dessus.
@@ -1654,9 +1658,9 @@ de travail actuel par défaut.
 Les cartes topographiques, de couverture (\fI-c\fP), et de contour de perte de trajet (\fI-L\fP)
 générées par \fBSPLAT!\fP peuvent être importées dans le logiciel \fBXastir\fP (X Amateur
 Station Tracking and Information Reporting) en générant un fichier de géoréférence en utilisant
-l'interrupteur \fI-geo\fP de \fBSPLAT!\fP :
+l'interrupteur \fI--geo\fP de \fBSPLAT!\fP :
 .PP
-\fCsplat -t kd2bd -R 50.0 -s NJ_Cities -b NJ_Counties -geo -o map\fR
+\fCsplat -t kd2bd -R 50.0 -s NJ_Cities -b NJ_Counties --geo -o map\fR
 .PP
 Le fichier de géoréférence généré aura le même nom de base que le fichier \fI-o\fP spécifié,
 mais aura une extension \fI .geo\fP, et permettra l'interprétation et l'affichage appropriés
@@ -1664,9 +1668,9 @@ des graphiques de \fBSPLAT!\fP dans le logiciel \fBXastir\fP.
 .SH GÉNÉRATION DE FICHIER KML GOOGLE MAP
 Les fichiers Keyhole Markup Language compatibles avec \fBGoogle Earth\fP peuvent être générés
 par \fBSPLAT!\fP lors de l'exécution d'analyses de couverture point-à-point ou régionales en
-invoquant l'interrupteur \fI-kml\fP :
+invoquant l'interrupteur \fI--kml\fP :
 .PP
-\fCsplat -t wnjt-dt -r kd2bd -kml\fR
+\fCsplat -t wnjt-dt -r kd2bd --kml\fR
 .PP
 Le fichier KML généré aura la même structure de nom de fichier qu'un rapport d'analyse de
 trajet pour les noms de sites émetteur et récepteur donnés, sauf qu'il portera une extension
