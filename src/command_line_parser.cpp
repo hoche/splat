@@ -453,9 +453,12 @@ bool ParseCommandLine(int argc, const char *argv[], SplatRun &sr,
         app.parse(static_cast<int>(rewritten_argv.size()),
                   rewritten_argv.data());
     } catch (const CLI::ParseError &e) {
-        // Handle help and version specially
+        // Handle help and version specially. app.exit() writes the help text
+        // or the version string to stdout; without it --help, --version and
+        // -? would exit silently.
         if (e.get_exit_code() == static_cast<int>(CLI::ExitCodes::Success)) {
             options.show_help = true;
+            app.exit(e);
             return false;
         }
 

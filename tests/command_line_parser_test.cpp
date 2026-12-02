@@ -94,10 +94,45 @@ TEST_F(CommandLineParserTest, ShowHelp) {
     std::vector<std::string> args = {"splat", "--help"};
     auto argv = MakeArgv(args);
 
+    testing::internal::CaptureStdout();
     bool result = ParseCommandLine(args.size(), argv.data(), sr, options);
+    std::string help = testing::internal::GetCapturedStdout();
 
     EXPECT_FALSE(result);
     EXPECT_TRUE(options.show_help);
+
+    // The help has to be printed, not just requested
+    EXPECT_NE(help.find("Usage:"), std::string::npos);
+    EXPECT_NE(help.find("--transmitter"), std::string::npos);
+}
+
+// "-?" is the other spelling of --help
+TEST_F(CommandLineParserTest, ShowHelpQuestionMark) {
+    std::vector<std::string> args = {"splat", "-?"};
+    auto argv = MakeArgv(args);
+
+    testing::internal::CaptureStdout();
+    bool result = ParseCommandLine(args.size(), argv.data(), sr, options);
+    std::string help = testing::internal::GetCapturedStdout();
+
+    EXPECT_FALSE(result);
+    EXPECT_TRUE(options.show_help);
+    EXPECT_NE(help.find("Usage:"), std::string::npos);
+}
+
+// Test version flag
+TEST_F(CommandLineParserTest, ShowVersion) {
+    std::vector<std::string> args = {"splat", "--version"};
+    auto argv = MakeArgv(args);
+
+    testing::internal::CaptureStdout();
+    bool result = ParseCommandLine(args.size(), argv.data(), sr, options);
+    std::string version = testing::internal::GetCapturedStdout();
+
+    EXPECT_FALSE(result);
+    EXPECT_FALSE(options.parse_error);
+    EXPECT_NE(version.find(SplatRun::splat_name), std::string::npos);
+    EXPECT_NE(version.find(SplatRun::splat_version), std::string::npos);
 }
 
 // Test no arguments - should fail with error (missing required -t)
