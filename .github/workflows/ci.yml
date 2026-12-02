@@ -105,14 +105,15 @@ jobs:
         name: test-results-macos-intel-${{ matrix.build_type }}
         path: build/test_results.xml
 
-  # macOS ARM (Apple Silicon) builds
+  # macOS ARM (Apple Silicon) builds.
+  # One job, Debug then Release sequentially: only one hosted ARM runner is
+  # needed (matrix jobs were abandoned under GitHub macOS capacity limits).
+  # Wait for Intel macOS jobs so concurrent macOS demand is lower.
   macos-arm:
-    name: macOS ARM (${{ matrix.build_type }})
-    runs-on: macos-latest  # ARM runner
-    strategy:
-      fail-fast: false
-      matrix:
-        build_type: [Debug, Release]
+    name: macOS ARM (Debug+Release)
+    runs-on: macos-14
+    needs: [macos-intel]
+    timeout-minutes: 120
 
     steps:
     - name: Checkout code
@@ -122,26 +123,30 @@ jobs:
       run: |
         brew install cmake ninja bzip2 zlib libpng jpeg gdal
 
-    - name: Configure CMake
+    - name: Configure, build, and test Debug
       run: |
-        cmake -B build \
+        cmake -B build-debug \
           -G Ninja \
-          -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+          -DCMAKE_BUILD_TYPE=Debug
+        cmake --build build-debug -j --config Debug
+        (cd build-debug && ./splat_tests --gtest_output=xml:test_results.xml)
 
-    - name: Build
-      run: cmake --build build -j --config ${{ matrix.build_type }}
-
-    - name: Run tests
+    - name: Configure, build, and test Release
       run: |
-        cd build
-        ./splat_tests --gtest_output=xml:test_results.xml
+        cmake -B build-release \
+          -G Ninja \
+          -DCMAKE_BUILD_TYPE=Release
+        cmake --build build-release -j --config Release
+        (cd build-release && ./splat_tests --gtest_output=xml:test_results.xml)
 
     - name: Upload test results
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: test-results-macos-arm-${{ matrix.build_type }}
-        path: build/test_results.xml
+        name: test-results-macos-arm
+        path: |
+          build-debug/test_results.xml
+          build-release/test_results.xml
 
   # FreeBSD builds (using cross-platform-actions)
   freebsd:
