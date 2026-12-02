@@ -3,11 +3,27 @@
 splat es una herramienta para el an�lisis de Propagaci�n de Se�ales RF, P�rdidas , y Caracter�sticas 
 del Terreno (\fBS\fPignal \fBP\fPropagation, \fBL\fPoss, \fBA\fPnd \fBT\fPerrain analysis tool \fBSPLAT!\fP)  
 .SH SINOPSIS
-splat
+.B splat
+[\fIOPCIONES\fP]
+.PP
+\fBNota importante (Versi�n 2.0):\fP A partir de la versi�n 2.0, las opciones 
+de múltiples caracteres llevan guiones dobles (\fB--\fP). Por ejemplo, 
+escriba \fB--hd\fP y \fB--sc\fP, y no \fB-hd\fP ni \fB-sc\fP.
+.PP
+Las formas antiguas con un solo guion se siguen aceptando para que los 
+scripts existentes sigan funcionando. Ahora muestran un aviso y podrán 
+eliminarse en una versión futura.
+.PP
+Para la sintaxis completa y actualizada, consulte la documentaci�n en ingl�s 
+o use el comando:
 .br
-[-t  \fIsitio_transmisor.qth\fP]
+.B splat --help
+.PP
+.B Opciones principales:
 .br
-[-r \fIsitio_receptor.qth\fP]
+[-t, --transmitter  \fIsitio_transmisor.qth\fP]
+.br
+[-r, --receiver \fIsitio_receptor.qth\fP]
 .br
 [-c \fIrx altura de la antena para el an�lisis de cobertura LOS (pies/metros) (flotante)\fP]
 .br
@@ -17,7 +33,7 @@ splat
 .br
 [-e \fIperfil_elevacion.ext\fP]
 .br
-[-h \fIperfil_altura.ext\fP]
+[--height-plot \fIperfil_altura.ext\fP]
 .br
 [-H \fIperfil_altura_normalizada.ext\fP]
 .br
@@ -37,45 +53,45 @@ splat
 .br
 [-R \fIm�ximo radio de cobertura (millas/kil�metros) (flotante)\fP]
 .br
-[-dB \fIUmbral bajo el cual no se presentar�n los contornos\fP]
+[--db \fIUmbral bajo el cual no se presentar�n los contornos\fP]
 .br
-[-gc \fIAltura del clutter del terreno (pies/metros) (flotante)\fP]
+[--gc \fIAltura del clutter del terreno (pies/metros) (flotante)\fP]
 .br
-[-fz \fIporcentaje despejado de la zona de Fresnel (default = 60%)\fP]
+[--fz \fIporcentaje despejado de la zona de Fresnel (default = 60%)\fP]
 .br
-[-ano \fInombre archivo salida alfanum�rica\fP]
+[--ano \fInombre archivo salida alfanum�rica\fP]
 .br
-[-ani \fInombre archivo entrada alfanum�rica\fP]
+[--ani \fInombre archivo entrada alfanum�rica\fP]
 .br
-[-udt \fIarchivo_terreno_definido_por_el_usuario.dat\fP]
+[--udt \fIarchivo_terreno_definido_por_el_usuario.dat\fP]
 .br
-[-log \fIlogfile.ext\fP]
+[--log \fIlogfile.ext\fP]
 .br
 [-n]
 .br
 [-N]
 .br
-[-nf]
+[--nf]
 .br
-[-sc]
+[--sc]
 .br
-[-dbm]
+[--dbm]
 .br
-[-ngs]
+[--ngs]
 .br
-[-jpg]
+[--jpg]
 .br
-[-ppm]
+[--ppm]
 .br
-[-tif]
+[--tif]
 .br
-[-proj \fIproyeccin\fP]
+[--proj \fIproyeccin\fP]
 .br
-[-geo]
+[--geo]
 .br
-[-kml]
+[--kml]
 .br
-[-gpsav]
+[--gpsav]
 .br
 [-metric]
 .br
@@ -343,10 +359,10 @@ de se�al recibida y los contornos de niveles de intensidad de campo
 cuando se realicen los estudios ITM. Si el par�metro es omitido, se
 computan  en su lugar las p�rdidas por trayectoria. El ERP provisto en
 el archivo \fI.lrp\fP puede ser invalidado usando la opci�n \fBSPLAT!\fP
-de l�nea-de-comando \fI-erp\fP.  Si el archivo \fI.lrp\fP contiene
+de l�nea-de-comando \fI--erp\fP.  Si el archivo \fI.lrp\fP contiene
 un par�metro ERP y en lugar de generar los contornos de intensidad
 de campo se desea generar los contornos de p�rdida por trayectoria,
-el valor ERP puede ser asignado a cero usando la opci�n \fI-erp\fP sin
+el valor ERP puede ser asignado a cero usando la opci�n \fI--erp\fP sin
 tener que editar el archivo \fI.lrp\fP para obtener el mismo resultado.
 .SH ARCHIVOS DE LOCALIZACI�N DE CIUDADES
 Los nombres y las localizaciones de ciudades, sitios de la torre, u otros 
@@ -442,7 +458,7 @@ de las opciones de l�nea de comando de \fBSPLAT!\fP:
 .br
        -e nombre de archivo para graficar la elevaci�n del terreno
 .br
-       -h nombre de archivo para graficar la altura del terreno
+       --height-plot nombre de archivo para graficar la altura del terreno
 .br 
        -H nombre de archivo para graficar la altura normalizada del terreno
 .br
@@ -462,35 +478,35 @@ de las opciones de l�nea de comando de \fBSPLAT!\fP:
 .br
        -R modifica el rango por defecto para -c o -L (millas/kil�metros)
 .br
-       -sc presenta niveles de contornos suavizados en lugar de cuantizados
+      --sc presenta niveles de contornos suavizados en lugar de cuantizados
 .br
-       -db Umbral bajo el cual los contornos no ser�n presentados
+      --db Umbral bajo el cual los contornos no ser�n presentados
 .br
-       -nf no grafica la zona de Fresnel en los gr�ficos de altura
+      --nf no grafica la zona de Fresnel en los gr�ficos de altura
 .br 
-       -fz porcentaje de despeje de la zona de Fresnel (default = 60)
+      --fz porcentaje de despeje de la zona de Fresnel (default = 60)
 .br
-       -gc Altura del clutter del terreno (pies/metros)
+      --gc Altura del clutter del terreno (pies/metros)
 .br 
-       -ngs presenta la topograf�a de escala de grises como blanco en archivos .ppm
+      --ngs presenta la topograf�a de escala de grises como blanco en archivos .ppm
 .br
-       -erp valor ERP en lugar del declarado en el archivo .lrp (Watts)
+      --erp valor ERP en lugar del declarado en el archivo .lrp (Watts)
 .br
-       -ano nombre archivo salida alfanum�rica
+      --ano nombre archivo salida alfanum�rica
 .br
-       -ani nombre archivo entrada alfanum�rica
+      --ani nombre archivo entrada alfanum�rica
 .br
-       -udt nombre del archivo de entrada de terreno definido-por-el-usuario
+      --udt nombre del archivo de entrada de terreno definido-por-el-usuario
 .br
-       -kml genera un archivo compatible Google Earth .kml (para enlaces punto-punto)
+      --kml genera un archivo compatible Google Earth .kml (para enlaces punto-punto)
 .br
-       -geo genera un archivo Xastir de georeferencia .geo (con salida de imagen)
+      --geo genera un archivo Xastir de georeferencia .geo (con salida de imagen)
 .br
-       -dbm dibuja contornos de nivel de potencia de se�al en lugar de intensidad de campo
+      --dbm dibuja contornos de nivel de potencia de se�al en lugar de intensidad de campo
 .br
-       -log copia las cadenas de salida de la l�nea de comandos a este archivo de salida
+      --log copia las cadenas de salida de la l�nea de comandos a este archivo de salida
 .br 
-     -gpsav preserva  los archivos temporales gnuplot despu�s de ejecutar SPLAT!
+    --gpsav preserva  los archivos temporales gnuplot despu�s de ejecutar SPLAT!
 .br
     -metric emplea unidades m�tricas para todas las I/O del usuario
 .br
@@ -500,10 +516,10 @@ de las opciones de l�nea de comando de \fBSPLAT!\fP:
 Las opciones de l�nea-de-comando para \fCsplat\fR y \fCsplat-hd\fR son 
 id�nticas.
 .PP
-La opci�n de l�nea de comandos \fC-log\fR causa que todas las opciones de las l�neas de comando
+La opci�n de l�nea de comandos \fC--log\fR causa que todas las opciones de las l�neas de comando
 llamadas sean direccionadas a un archivo de su elecci�n (\fIlogfile.txt\fP):
 .PP
-\fCsplat -t tx_site -r rx_site -s nj_cities -o topo_map -log logfile.txt\fR
+\fCsplat -t tx_site -r rx_site -s nj_cities -o topo_map --log logfile.txt\fR
 .PP
 \fBSPLAT!\fP opera en dos modos distintos: \fImodo punto-a-punto\fP,
 y \fImodo de predicci�n del �rea de cobertura\fP, y puede ser invocado
@@ -591,11 +607,11 @@ esto es una indicaci�n que bajo las condiciones dadas no existe una
 trayectoria de l�nea-de-vista, y las obstrucciones se pueden identificar 
 claramente en el gr�fico en los puntos de intersecci�n.
 .PP
-Usando la opci�n \fI-h\fP  se puede generar un gr�fico que ilustre la
+Usando la opci�n \fI--height-plot\fP  se puede generar un gr�fico que ilustre la
 altura del terreno referenciado a la trayectoria de l�nea-de-vista entre
 el transmisor y el receptor:
 .PP
-\fCsplat -t tx_site -r rx_site -h height_profile.png\fR
+\fCsplat -t tx_site -r rx_site --height-plot height_profile.png\fR
 .PP
 Con la opci�n \fI-H\fP se puede obtener La altura del terreno normalizada
 a las alturas de las antenas del transmisor y receptor:
@@ -612,9 +628,9 @@ modelada:
 \fCsplat -t tx_site -r rx_site -f 439.250 -H normalized_height_profile.png\fR
 .PP
 Zonas de despeje de la zona de Fresnel distintas al 60% se pueden especificar
-usando la opci�n \fI-fz\fP como sigue:
+usando la opci�n \fI--fz\fP como sigue:
 .PP
-\fCsplat -t tx_site -r rx_site -f 439.250 -fz 75 -H height_profile2.png\fR
+\fCsplat -t tx_site -r rx_site -f 439.250 --fz 75 -H height_profile2.png\fR
 .PP
 Un gr�fico que muestre las p�rdidas de trayectoria ITM se puede 
 dibujar usando la opci�n \fI-l\fP:
@@ -622,7 +638,7 @@ dibujar usando la opci�n \fI-l\fP:
 \fCsplat -t tx_site -r rx_site -l path_loss_profile.png\fR
 .PP
 Como antes, al adicionar la opci�n \fI-metric\fP se forza al gr�fico 
-a usar unidades de medida m�trica.  La opci�n \fI-gpsav\fP instruye a 
+a usar unidades de medida m�trica.  La opci�n \fI--gpsav\fP instruye a 
 \fBSPLAT!\fP para preservar (en lugar de borrar) los archivos
 temporales de trabajo \fBgnuplot\fP generados durante la ejecuci�n de 
 \fBSPLAT!\fP, permiti�ndole al usuario editar esos archivos y re-ejecutar
@@ -755,10 +771,10 @@ PNG es wpng, y est� disponible en:
 Como recurso adicional, los archivos PPM pueden ser comprimidos usando la 
 utilidad bzip2, y ser le�dos directamente en este formato por \fBThe GIMP\fP.
 .PP
-La opci�n \fI-ngs\fP asigna a todo el terreno el color blanco, y se puede
+La opci�n \fI--ngs\fP asigna a todo el terreno el color blanco, y se puede
 usar cuando se quiera generar mapas desprovistos de terreno
 .PP
-\fCsplat -t tx_site -r rx_site -b co34_d00.dat -ngs -o white_map\fR
+\fCsplat -t tx_site -r rx_site -b co34_d00.dat --ngs -o white_map\fR
 .PP
 El archivo de imagen .ppm resultante puede ser convertido al formato .png
 con un fondo transparente usando la utilidad \fBconvert\fP de 
@@ -869,14 +885,14 @@ de se�al esperados (p�rdidas por trayectoria) en las �reas alrededor del
 transmisor. Una leyenda en la parte inferior del mapa relaciona cada color 
 con sus respectivas p�rdidas por trayectoria espec�ficas en decibeles.
 .PP
-La opci�n \fI-db\fP permite un umbral a ser configurado como l�mite bajo
+La opci�n \fI--db\fP permite un umbral a ser configurado como l�mite bajo
 el cual los contornos no se graficar�n en el mapa. Por ejemplo, si las
 p�rdidas por trayectoria por debajo de -140 dB son irrelevantes para el
 estudio que se est� realizando, el gr�fico de p�rdidas por trayectoria
 puede ser limitado a la regi�n delimitada por el contorno de atenuaci�n 
 de 140 dB como sigue:
 .PP
-\fCsplat -t wnjt-dt -L 30.0 -s cities.dat -b co34_d00.dat -db 140 -o plot\fR
+\fCsplat -t wnjt-dt -L 30.0 -s cities.dat -b co34_d00.dat --db 140 -o plot\fR
 .PP
 El umbral del contorno de p�rdidas por trayectoria puede ser expresado como
 una cantidad positiva o negativa.
@@ -981,18 +997,18 @@ o igual a 80 dB, pero menor que 90 dB, entonces el color Naranja Oscuro
 asigna a regiones que tienen una p�rdida por trayectoria mayor o igual a
 90 dB, pero menor que 100 dB, y as� en adelante. El terreno en escala de
 grises se presenta por debajo del contorno de p�rdidas por trayectoria
-de 230 dB.  Si se usa la opci�n \fI-sc\fP se suavizar� las transiciones
+de 230 dB.  Si se usa la opci�n \fI--sc\fP se suavizar� las transiciones
 entre los niveles de contornos cuantizados.
 .SH AN�LISIS DE INTENSIDAD DE CAMPO
 Si se especifica la potencia efectiva radiada (ERP) del transmisor en
 el archivo del transmisor \fI.lrp\fP, o se expresa en la l�nea de comandos
-usando la opci�n \fI-erp\fP, en lugar de las p�rdidas por trayectoria,
+usando la opci�n \fI--erp\fP, en lugar de las p�rdidas por trayectoria,
 se graficar�n los contornos de intensidad de campo referenciados a decibeles
 sobre un microvoltio por metro (dBuV/m):
 .PP
-\fCsplat -t wnjt-dt -L 30.0 -erp 46000 -db 30 -o plot\fR
+\fCsplat -t wnjt-dt -L 30.0 --erp 46000 --db 30 -o plot\fR
 .PP
-La opci�n \fI-db\fP puede ser usada como antes en este modo para limitar
+La opci�n \fI--db\fP puede ser usada como antes en este modo para limitar
 la medici�n a la cual el contorno de intensidad de campo se dibujar�.
 cuando se dibuja el contorno de intensidad de campo, sin embargo, el
 argumento dado es interpretado a ser expresado en dBuV/m.
@@ -1143,14 +1159,14 @@ comunes en VHF y UHF en los Estados Unidos son los siguientes:
 \fR
 .SH ANALISIS DEL NIVEL DE POTENCIA RECIBIDO
 Si en el archivo \fI.lrp\fP se especifica la potencia efectiva radiada
-(ERP), o se la expresa con la opci�n \fI-erp\fP a trav�s de la l�nea de
-comandos, junto con la opci�n \fI-dbm\fP, los contornos de nivel de
+(ERP), o se la expresa con la opci�n \fI--erp\fP a trav�s de la l�nea de
+comandos, junto con la opci�n \fI--dbm\fP, los contornos de nivel de
 potencia recibida se referencia a decibeles sobre un milivatio (dBm):
 .PP
-\fCsplat -t wnjt-dt -L 30.0 -erp 46000 -dbm -db -100 -o plot\fR
+\fCsplat -t wnjt-dt -L 30.0 --erp 46000 --dbm --db -100 -o plot\fR
 .PP
 Para limitar la medici�n a la cual se grafican los contornos del nivel 
-de potencia recibida, se puede usar la opci�n \fI-db\fP. Cuando se 
+de potencia recibida, se puede usar la opci�n \fI--db\fP. Cuando se 
 grafican contornos de nivel de potencia, el argumento dado es 
 interpretado a ser expresado en dbm.
 .PP
@@ -1344,10 +1360,10 @@ sitio de recepci�n a 30 pies sobre el nivel del terreno, con un radio de
 m�ximas de 140 dB (asumiendo que en el archivo del transmisor \fI.lrp \fP
 no se ha especificado la ERP) usando la siguiente sintaxis:
 .PP
-\fCsplat -t kvea -L 30.0 -R 50.0 -db 140 -ano pathloss.dat\fR
+\fCsplat -t kvea -L 30.0 -R 50.0 --db 140 --ano pathloss.dat\fR
 .PP
 Si la ERP se especifica en el archivo \fI.lrp\fP o a trav�s de la opci�n
-\fI-erp\fP de la l�nea de comandos, el archivo de salida alfanum�rica
+\fI--erp\fP de la l�nea de comandos, el archivo de salida alfanum�rica
 en su lugar contendr� los valores de predicci�n de campo en  dBuV/m.
 Si se usa la opci�n de l�nea de comando \fI-dBm\fP, entonces el archivo
 de salida alfanum�rica contendr� niveles de potencia de se�al recibida
@@ -1439,7 +1455,7 @@ nuevamente a \fBSPLAT!\fP para generar mapas de cobertura revisados
 considerando la ERP y -dBm de la misma manera que cuando el archivo
 de salida alfanum�rico fue generado originalmente.
 .PP
-\fCsplat -t kvea -ani pathloss.dat -s city.dat -b county.dat -o map\fR
+\fCsplat -t kvea --ani pathloss.dat -s city.dat -b county.dat -o map\fR
 .PP
 Observe que los archivos de salida alfanum�ricos generados a trav�s de 
 \fBsplat\fR no pueden ser usados con \fBsplat-hd\fR, o vice-versa debido a 
@@ -1504,14 +1520,14 @@ Solo valores positivos se agregan al modelo de terreno
 .RE
 .SS Uso
 Un archivo de terreno definido por el usuario se importa en un an�lisis de
-\fBSPLAT!\fP usando la opci�n \fI-udt\fP:
+\fBSPLAT!\fP usando la opci�n \fI--udt\fP:
 .PP
-\fC splat -t tx_site -r rx_site -udt buildings.udt -o map\fR
+\fC splat -t tx_site -r rx_site --udt buildings.udt -o map\fR
 .PP
-Se pueden cargar m�ltiples archivos UDT especificando la opci�n \fI-udt\fP
+Se pueden cargar m�ltiples archivos UDT especificando la opci�n \fI--udt\fP
 varias veces:
 .PP
-\fC splat -t tx_site -r rx_site -udt buildings.udt -udt towers.udt -o map\fR
+\fC splat -t tx_site -r rx_site --udt buildings.udt --udt towers.udt -o map\fR
 .SS Ejemplo de archivo UDT
 \fC
 
@@ -1592,13 +1608,13 @@ Las caracter�sticas m�s peque�as que un p�xel de terreno se representar�
 al sistema (monta�as, superficie del mar, etc.)
 .PP
 La altura del clutter de la tierra puede ser especificado usando la 
-opci�n \fI-gc\fP:
+opci�n \fI--gc\fP:
 \fC
 
-      splat -t wnjt-dt -r kd2bd -gc 30.0 -H wnjt-dt_path.png
+      splat -t wnjt-dt -r kd2bd --gc 30.0 -H wnjt-dt_path.png
 \fR
 
-La opci�n \fI-gc\fP tiene el efecto de aumentar el nivel general del
+La opci�n \fI--gc\fP tiene el efecto de aumentar el nivel general del
 terreno en la cantidad de pies especificada (o metros si se usa la
 opci�n \fI-metric\fP), excepto sobre �reas al nivel del mar y en las
 localizaciones de las antenas transmisora y receptora.
@@ -1637,20 +1653,20 @@ Los mapas topogr�ficos, de cobertura (\fI-c\fP), y contornos de p�rdidas
 por trayectoria (\fI-L\fP) generados por \fBSPLAT!\fP se pueden importar 
 dentro del programa \fBXastir\fP (X Amateur  Station Tracking and Information
 Reporting), al generar un archivo de georeferencia usando la opci�n 
-\fBSPLAT!\fP \fI-geo\fP:
+\fBSPLAT!\fP \fI--geo\fP:
 .PP
-\fCsplat -t kd2bd -R 50.0 -s NJ_Cities -b NJ_Counties -geo -o map.ppm\fR
+\fCsplat -t kd2bd -R 50.0 -s NJ_Cities -b NJ_Counties --geo -o map.ppm\fR
 .PP
 El archivo de georeferencia creado tendr� el mismo nombre base que el archivo
 \fI-o\fP especificado, pero con extensi�n \fI .geo\fP, y permite la apropiada 
 interpretaci�n y presentaci�n de los gr�ficos .ppm \fBSPLAT!\fP en el 
 programa \fBXastir\fP.
 .SH GENERACION DE ARCHIVOS KML GOOGLE MAP
-Cuando se realizan an�lisis punto-a-punto, al invocar la opci�n \fI-kml\fP
+Cuando se realizan an�lisis punto-a-punto, al invocar la opci�n \fI--kml\fP
 \fBSPLAT!\fP puede generar archivos Keyhole Markup Language compatibles
 con \fBGoogle Earth\fP:
 .PP
-\fCsplat -t wnjt-dt -r kd2bd -kml\fR
+\fCsplat -t wnjt-dt -r kd2bd --kml\fR
 .PP
 El archivo KML generado tendr� la misma estructura que el nombre del 
 Reporte de Obstrucciones para los sitios del transmisor y receptor dados,
