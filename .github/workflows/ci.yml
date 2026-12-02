@@ -108,13 +108,11 @@ jobs:
   # macOS ARM (Apple Silicon) builds.
   # One job, Debug then Release sequentially: only one hosted ARM runner is
   # needed (matrix jobs were abandoned under GitHub macOS capacity limits).
-  # Use macos-latest (currently macOS 26 arm64). macos-14 is unsupported
-  # here; macos-15 arm64 often sits in a starved queue. Wait for Intel
-  # macOS jobs so concurrent macOS demand is lower.
+  # Start immediately (do not wait on Intel) so the job spends its full
+  # hosted-runner acquisition window in queue. macos-latest is macOS 26 arm64.
   macos-arm:
     name: macOS ARM (Debug+Release)
     runs-on: macos-latest
-    needs: [macos-intel]
     timeout-minutes: 120
 
     steps:
