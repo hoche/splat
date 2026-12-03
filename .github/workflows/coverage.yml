@@ -27,6 +27,8 @@ jobs:
           libpng-dev \
           libjpeg-dev \
           libgdal-dev \
+          libcurl4-openssl-dev \
+          libwebp-dev \
           lcov \
           gcovr
 

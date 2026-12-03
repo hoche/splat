@@ -39,7 +39,9 @@ jobs:
           zlib1g-dev \
           libpng-dev \
           libjpeg-dev \
-          libgdal-dev
+          libgdal-dev \
+          libcurl4-openssl-dev \
+          libwebp-dev
 
     - name: Configure CMake
       env:
@@ -82,7 +84,7 @@ jobs:
 
     - name: Install dependencies
       run: |
-        brew install cmake ninja bzip2 zlib libpng jpeg gdal
+        brew install cmake ninja bzip2 zlib libpng jpeg gdal curl webp
 
     - name: Configure CMake
       run: |
@@ -105,14 +107,15 @@ jobs:
         name: test-results-macos-intel-${{ matrix.build_type }}
         path: build/test_results.xml
 
-  # macOS ARM (Apple Silicon) builds
+  # macOS ARM (Apple Silicon) builds.
+  # One job, Debug then Release sequentially: only one hosted ARM runner is
+  # needed (matrix jobs were abandoned under GitHub macOS capacity limits).
+  # Start immediately (do not wait on Intel) so the job spends its full
+  # hosted-runner acquisition window in queue. macos-latest is macOS 26 arm64.
   macos-arm:
-    name: macOS ARM (${{ matrix.build_type }})
-    runs-on: macos-latest  # ARM runner
-    strategy:
-      fail-fast: false
-      matrix:
-        build_type: [Debug, Release]
+    name: macOS ARM (Debug+Release)
+    runs-on: macos-latest
+    timeout-minutes: 120
 
     steps:
     - name: Checkout code
@@ -120,28 +123,32 @@ jobs:
 
     - name: Install dependencies
       run: |
-        brew install cmake ninja bzip2 zlib libpng jpeg gdal
+        brew install cmake ninja bzip2 zlib libpng jpeg gdal curl webp
 
-    - name: Configure CMake
+    - name: Configure, build, and test Debug
       run: |
-        cmake -B build \
+        cmake -B build-debug \
           -G Ninja \
-          -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+          -DCMAKE_BUILD_TYPE=Debug
+        cmake --build build-debug -j --config Debug
+        (cd build-debug && ./splat_tests --gtest_output=xml:test_results.xml)
 
-    - name: Build
-      run: cmake --build build -j --config ${{ matrix.build_type }}
-
-    - name: Run tests
+    - name: Configure, build, and test Release
       run: |
-        cd build
-        ./splat_tests --gtest_output=xml:test_results.xml
+        cmake -B build-release \
+          -G Ninja \
+          -DCMAKE_BUILD_TYPE=Release
+        cmake --build build-release -j --config Release
+        (cd build-release && ./splat_tests --gtest_output=xml:test_results.xml)
 
     - name: Upload test results
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: test-results-macos-arm-${{ matrix.build_type }}
-        path: build/test_results.xml
+        name: test-results-macos-arm
+        path: |
+          build-debug/test_results.xml
+          build-release/test_results.xml
 
   # FreeBSD builds (using cross-platform-actions)
   freebsd:
@@ -164,7 +171,7 @@ jobs:
         shell: bash
         run: |
           # Install dependencies
-          sudo pkg install -y git cmake ninja bzip2 googletest png jpeg-turbo gdal
+          sudo pkg install -y git cmake ninja bzip2 googletest png jpeg-turbo gdal curl webp
 
           # Configure
           cmake -B build \

@@ -153,9 +153,16 @@ double Utilities::ReadBearing(std::string_view input) {
 
     size_t length = input.size();
     for (a = 0, b = 0; a < (int) length && a < 18; a++) {
-        if ((input[a] != 32 && input[a] != '\n') ||
-            (input[a] == 32 && input[a + 1] != 32 && input[a + 1] != '\n' &&
-             b != 0)) {
+        /* Keep a single embedded space only when a following character
+         * exists and is not another space or newline. Do not peek past
+         * the end of input (libstdc++ string_view asserts on that). */
+        const bool is_space = (input[a] == 32);
+        const bool is_newline = (input[a] == '\n');
+        const bool next_ok =
+            (a + 1 < (int) length) && (input[a + 1] != 32) &&
+            (input[a + 1] != '\n');
+        if ((! is_space && ! is_newline) ||
+            (is_space && next_ok && b != 0)) {
             string[b] = input[a];
             b++;
         }
