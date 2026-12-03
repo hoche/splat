@@ -96,6 +96,8 @@ void PrintHelp(const SplatRun &sr) {
            "otherwise)\n"
            "-mt-cache <dir> directory for generated SDF files (default: the "
            "-d directory, else ./sdf-cache)\n"
+           "-mt-tool <path> mapterhorn2sdf executable (default: search PATH "
+           "and the directory containing splat)\n"
            "-mt-offline never use the network; fail if tiles are missing\n"
 #endif
            "\n"
@@ -530,40 +532,48 @@ bool ParseCommandLine(int argc, const char *argv[], SplatRun &sr,
 #endif
         }
 
-        if (strcmp(argv[x], "-mt-offline") == 0) {
-            sr.mt_offline = true;
-        }
-
-        if (strcmp(argv[x], "-mt-source") == 0) {
-            z = x + 1;
-
-            if (z <= y && argv[z][0] && argv[z][0] != '-') {
-                sr.mt_source = argv[z];
-            }
-        }
-
-        if (strcmp(argv[x], "-mt-cache") == 0) {
-            z = x + 1;
-
-            if (z <= y && argv[z][0] && argv[z][0] != '-') {
-                sr.mt_cache = argv[z];
-            }
-        }
-
-        if (strcmp(argv[x], "-mt-zoom") == 0) {
-            z = x + 1;
-
-            if (z <= y && argv[z][0] && argv[z][0] != '-') {
-                std::string zoom_str = argv[z];
-                if (sscanf(zoom_str.c_str(), "%d", &sr.mt_zoom) != 1 ||
-                    sr.mt_zoom < 1 || sr.mt_zoom > 20) {
+        if (strcmp(argv[x], "-mt-offline") == 0 ||
+            strcmp(argv[x], "-mt-source") == 0 ||
+            strcmp(argv[x], "-mt-cache") == 0 ||
+            strcmp(argv[x], "-mt-zoom") == 0 ||
+            strcmp(argv[x], "-mt-tool") == 0) {
+#ifndef HAVE_MAPTERHORN
+            options.parse_error = true;
+            options.error_message =
+                "SPLAT! was built without Mapterhorn support (libcurl/libwebp "
+                "required)";
+            return false;
+#else
+            if (strcmp(argv[x], "-mt-offline") == 0) {
+                sr.mt_offline = true;
+            } else {
+                z = x + 1;
+                if (z > y || !argv[z][0] || argv[z][0] == '-') {
                     options.parse_error = true;
                     options.error_message =
-                        "-mt-zoom must be an integer from 1 to 20: " +
-                        zoom_str;
+                        std::string(argv[x]) + " requires a value";
                     return false;
                 }
+
+                if (strcmp(argv[x], "-mt-source") == 0) {
+                    sr.mt_source = argv[z];
+                } else if (strcmp(argv[x], "-mt-cache") == 0) {
+                    sr.mt_cache = argv[z];
+                } else if (strcmp(argv[x], "-mt-tool") == 0) {
+                    sr.mapterhorn2sdf_path = argv[z];
+                } else if (strcmp(argv[x], "-mt-zoom") == 0) {
+                    std::string zoom_str = argv[z];
+                    if (sscanf(zoom_str.c_str(), "%d", &sr.mt_zoom) != 1 ||
+                        sr.mt_zoom < 1 || sr.mt_zoom > 20) {
+                        options.parse_error = true;
+                        options.error_message =
+                            "-mt-zoom must be an integer from 1 to 20: " +
+                            zoom_str;
+                        return false;
+                    }
+                }
             }
+#endif
         }
     } /* end of command line argument scanning */
 

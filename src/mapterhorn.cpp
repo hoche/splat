@@ -24,6 +24,12 @@
 #ifndef _WIN32
 #include <sys/wait.h>
 #include <unistd.h>
+#if defined(__APPLE__)
+#include <mach-o/dyld.h>
+#elif defined(__FreeBSD__)
+#include <sys/sysctl.h>
+#include <sys/types.h>
+#endif
 #endif
 
 namespace fs = std::filesystem;
@@ -137,9 +143,34 @@ std::string FindMapterhorn2Sdf(const SplatRun &sr) {
     if (env && *env)
         return env;
 
+    /* Sibling of the running splat binary (portable across Linux/macOS/FreeBSD). */
     std::error_code ec;
-    fs::path self = fs::read_symlink("/proc/self/exe", ec);
-    if (!ec) {
+    fs::path self;
+#if defined(__linux__)
+    self = fs::read_symlink("/proc/self/exe", ec);
+#elif defined(__APPLE__)
+    {
+        char buf[4096];
+        uint32_t size = sizeof(buf);
+        if (_NSGetExecutablePath(buf, &size) == 0)
+            self = fs::canonical(buf, ec);
+        else
+            ec = std::make_error_code(std::errc::io_error);
+    }
+#elif defined(__FreeBSD__)
+    {
+        int mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_PATHNAME, -1};
+        char buf[4096];
+        size_t cb = sizeof(buf);
+        if (sysctl(mib, 4, buf, &cb, nullptr, 0) == 0)
+            self = fs::path(buf);
+        else
+            ec = std::make_error_code(std::errc::io_error);
+    }
+#else
+    ec = std::make_error_code(std::errc::not_supported);
+#endif
+    if (!ec && !self.empty()) {
         fs::path candidate = self.parent_path() / "mapterhorn2sdf";
         if (IsExecutable(candidate))
             return candidate.string();
@@ -189,7 +220,8 @@ bool RunProgram(const std::vector<std::string> &args) {
     }
 
     if (pid == 0) {
-        execv(argv[0], argv.data());
+        /* execvp searches PATH so bare names from -mt-tool / SPLAT_MAPTERHORN2SDF work. */
+        execvp(argv[0], argv.data());
         perror(argv[0]);
         _exit(127);
     }
@@ -264,9 +296,9 @@ bool EnsureMapterhornPages(const SplatRun &sr, int max_lon, int min_lon,
 
     const std::string tool = FindMapterhorn2Sdf(sr);
     if (tool.empty()) {
-        std::cerr << "\n*** ERROR: mapterhorn2sdf was not found. Install it "
-                     "next to the splat executable or in PATH, or set "
-                     "SPLAT_MAPTERHORN2SDF.\n\n";
+        std::cerr << "\n*** ERROR: mapterhorn2sdf was not found. Put it on "
+                     "PATH, next to the splat executable, or set its location "
+                     "with -mt-tool / SPLAT_MAPTERHORN2SDF.\n\n";
         return false;
     }
 

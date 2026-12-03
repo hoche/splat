@@ -916,6 +916,7 @@ void ElevationMap::PlotLRMap(const Site &source, double altitude,
     count = 0;
 
     max_itm_errnum.store(0);
+    itm_paths_qualified.store(0);
 
     if (sr.propagation_model == PROP_ITM)
         fprintf(stdout, "\nComputing ITM ");
@@ -1123,13 +1124,24 @@ void ElevationMap::PlotLRMap(const Site &source, double altitude,
 
     {
         int err = max_itm_errnum.load();
+        int qualified = itm_paths_qualified.load();
         if (sr.propagation_model == PROP_ITM)
             fprintf(stdout, "\nLongley-Rice model error number: %d", err);
         else
             fprintf(stdout, "\nITWOM model error number: %d", err);
+        if (qualified == 0) {
+            fprintf(stdout,
+                    "\n  Note: No path reached the %.0f m minimum used for "
+                    "ITM/ITWOM error aggregation; the model error number is "
+                    "not meaningful for this run.\n",
+                    2000.0);
+        }
         switch (err) {
         case 0:
-            fprintf(stdout, " (No error)\n");
+            if (qualified > 0)
+                fprintf(stdout, " (No error)\n");
+            else
+                fprintf(stdout, "\n");
             break;
         case 1:
             fprintf(stdout, "\n  Warning: Some parameters are nearly out of "
@@ -1339,12 +1351,14 @@ void ElevationMap::PlotLRPath(const Site &source, const Site &destination,
                     lrp.frq_mhz, lrp.radio_climate, lrp.pol, lrp.conf, lrp.rel,
                     loss, strmode, errnum);
 
-            /* Track the worst ITM/ITWOM error on paths of at least 2 km.
-             * ITM returns error 4 for any profile shorter than 1 km, and
-             * samples just above that floor are still noisy; using 2 km
-             * keeps the coverage summary from being dominated by the
-             * near-field radials. distance is in feet here. */
-            if (distance * METERS_PER_FOOT >= 2000.0) {
+            /* Track the worst ITM/ITWOM error on paths of at least
+             * kMinItmErrorPathMeters. ITM returns error 4 for any profile
+             * shorter than 1 km, and samples just above that floor are still
+             * noisy; the 2 km floor keeps the coverage summary from being
+             * dominated by near-field radials. distance is in feet here. */
+            constexpr double kMinItmErrorPathMeters = 2000.0;
+            if (distance * METERS_PER_FOOT >= kMinItmErrorPathMeters) {
+                itm_paths_qualified.fetch_add(1, std::memory_order_relaxed);
                 int prev = max_itm_errnum.load(std::memory_order_relaxed);
                 while (errnum > prev &&
                        ! max_itm_errnum.compare_exchange_weak(

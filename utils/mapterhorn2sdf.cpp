@@ -727,7 +727,7 @@ struct Config {
     std::string outdir = ".";
     bool bz2 = false;
     bool offline = false;
-    bool despike = true;
+    bool despike = false;
     int workers = 1;
     std::string delimiter = "_";
 };
@@ -1095,8 +1095,14 @@ PageResult GeneratePage(TileProvider &provider, const Config &cfg, int zoom,
     }
 
     fs::create_directories(cfg.outdir, ec);
+    /* Unique temp name so concurrent generators of the same page cannot
+     * interleave writes into one .part file before rename. */
+    static std::atomic<unsigned> tmp_seq{0};
+    const auto stamp =
+        std::chrono::steady_clock::now().time_since_epoch().count();
     fs::path tmp_path = out_path;
-    tmp_path += ".part";
+    tmp_path += ".part." + std::to_string(stamp) + "." +
+                std::to_string(tmp_seq.fetch_add(1));
 
     try {
         /* Fill the whole page first so that it can be despiked before
@@ -1229,11 +1235,13 @@ void Usage(FILE *f, const char *prog) {
         "  --bz2              Write .sdf.bz2 files\n"
         "  --offline          Refuse remote sources; for a local archive, fail\n"
         "                     and list any required tiles that are missing\n"
-        "  --no-despike       Do not remove elevation spikes. By default a\n"
-        "                     cell more than 100 m above every cell on a ring\n"
-        "                     6 cells away and more than 150 m above the ring\n"
-        "                     median is replaced by that median (up to 3\n"
-        "                     passes, to remove multi-cell blobs)\n"
+        "  --despike          Remove elevation spikes: a cell more than 100 m\n"
+        "                     above every cell on a ring 6 cells away and more\n"
+        "                     than 150 m above the ring median is replaced by\n"
+        "                     that median (up to 3 passes). Off by default so\n"
+        "                     terrain is not altered unless requested.\n"
+        "  --no-despike       Accepted alias; despiking is already off by\n"
+        "                     default\n"
         "  --workers N        Parallel workers for --bbox (default 1)\n"
         "  --delimiter STR    Filename delimiter (default \"_\")\n"
         "  -h, --help         Show this help\n\n"
@@ -1332,6 +1340,8 @@ int main(int argc, char **argv) {
             cfg.bz2 = true;
         } else if (arg == "--offline") {
             cfg.offline = true;
+        } else if (arg == "--despike") {
+            cfg.despike = true;
         } else if (arg == "--no-despike") {
             cfg.despike = false;
         } else if (arg == "--workers") {

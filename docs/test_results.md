@@ -25,8 +25,8 @@ How to run the automated unit suite and sanitizers is described in
 ## Despike (`mapterhorn2sdf`)
 
 - Randsfjorden spike reduced from **494 m** to **133 m**
-- Real summits on the 60/10 page preserved (not clipped relative to
-  `--no-despike`)
+- Real summits on the 60/10 page preserved when despiking with `--despike`
+  (relative to the unfiltered terrain)
 
 ## splat-batch
 
@@ -39,9 +39,9 @@ How to run the automated unit suite and sanitizers is described in
   **11 run**, **0 failed**, **0 skipped**; elapsed **~1645 s**; ITM error **3**
   on all 11 (kept; does not fail the job); county outputs Innlandet, Buskerud,
   Unknown (LA6JRR). Full job list and notes:
-  [la5mr_batch_results.md](la5mr_batch_results.md). Graphical and county
-  output files: [`test-results/`](../test-results/). Overview also linked from
-  the top-level [README.md](../README.md).
+  [la5mr_batch_results.md](la5mr_batch_results.md). Large GeoJSON/KML/KMZ
+  outputs are not stored in git (they bloated the clone); publish them as
+  release assets and link from that document when available.
 
 ## Bitihorn inland coverage
 
@@ -49,8 +49,8 @@ Single-site ITWOM path-loss run at Bitihorn (Innlandet; 61.2943895 N,
 8.7991108 E; 6 m AGL; 145.700 MHz; RX 1.5 m; 100 km; Mapterhorn), using inland
 `.lrp` climate **5** and average ground rather than the maritime climate-7
 default. Simplified hear/talk areas were **13737.67 km2** / **9759.82 km2**.
-Marble-ready outputs: [`test-results/Bitihorn.geojson`](../test-results/Bitihorn.geojson),
-`.kml`, and `.kmz` (site Point included). Full notes lived under
+Marble-ready GeoJSON/KML/KMZ (with site Point) were produced under
+`/tmp/splat-bitihorn/` and are not kept in git. Full notes lived under
 `/tmp/splat-bitihorn/ANALYSIS.md`. Replaces the earlier Galdhøpiggen example.
 
 ## Not verified / not claimed

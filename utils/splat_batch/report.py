@@ -19,6 +19,7 @@ class RunReport:
         self.outputs = []    # (path, size_bytes)
         self.itm_error_3 = []  # ok or cached job ids with ITM error 3
         self.elapsed_s = 0.0
+        self.mapterhorn = False  # set from config; gates attribution text
 
     def add_run(self, job_id, itm_error=0):
         self.run.append(job_id)
@@ -53,13 +54,7 @@ class RunReport:
         return Counter(rec.reason for rec in self.skipped)
 
     def as_dict(self):
-        return {
-            "attribution": {
-                "terrain": "Mapterhorn",
-                "url": "https://mapterhorn.com/attribution",
-                "note": "Required whenever these coverage polygons are "
-                        "redistributed or shown in an application.",
-            },
+        data = {
             "jobs_run": len(self.run),
             "jobs_cached": len(self.cached),
             "jobs_failed": len(self.failed),
@@ -76,6 +71,16 @@ class RunReport:
             "total_output_bytes": self.total_output_bytes,
             "elapsed_s": round(self.elapsed_s, 1),
         }
+        if self.mapterhorn:
+            data["attribution"] = {
+                "terrain": "Mapterhorn",
+                "url": "https://mapterhorn.com/attribution",
+                "note": "Required whenever these coverage polygons are "
+                        "redistributed or shown in an application.",
+            }
+        else:
+            data["terrain"] = "SDF"
+        return data
 
     def write_json(self, path):
         with open(path, "w", encoding="utf-8") as handle:
@@ -83,6 +88,8 @@ class RunReport:
 
     def write_attribution(self, path):
         """Write a standalone attribution file next to the county outputs."""
+        if not self.mapterhorn:
+            return
         text = (
             "Terrain data: Mapterhorn\n"
             "Attribution (required): https://mapterhorn.com/attribution\n"
@@ -96,15 +103,21 @@ class RunReport:
     def format_text(self):
         lines = [
             "splat-batch run report",
-            "  attribution         : Mapterhorn "
-            "(https://mapterhorn.com/attribution)",
+        ]
+        if self.mapterhorn:
+            lines.append(
+                "  attribution         : Mapterhorn "
+                "(https://mapterhorn.com/attribution)")
+        else:
+            lines.append("  terrain             : SDF")
+        lines.extend([
             "  jobs run (new)      : %d" % len(self.run),
             "  jobs cached         : %d" % len(self.cached),
             "  jobs failed         : %d" % len(self.failed),
             "  itm error 3 (ok)    : %d" % len(self.itm_error_3),
             "  itm error >= 4      : %d" % self.itm_error_ge_4,
             "  entries skipped     : %d" % len(self.skipped),
-        ]
+        ])
         for reason, count in sorted(self.skip_reasons().items()):
             lines.append("    %-24s: %d" % (reason, count))
         for job_id in sorted(self.itm_error_3):

@@ -230,7 +230,7 @@ It is built only when libcurl and libwebp are available. SPLAT! calls it
 automatically when run with `-mapterhorn`, but it can also be used on its
 own to prefetch terrain.
 
-    mapterhorn2sdf [--hd] [--zoom N] [--source PATH|URL] [--outdir DIR] [--bz2] [--offline] [--no-despike] [--workers N] [--bbox minlat,minlon,maxlat,maxlon] <min_north> <lon_east>
+    mapterhorn2sdf [--hd] [--zoom N] [--source PATH|URL] [--outdir DIR] [--bz2] [--offline] [--despike] [--workers N] [--bbox minlat,minlon,maxlat,maxlon] <min_north> <lon_east>
 
 Options:
 
@@ -242,9 +242,10 @@ Options:
     --bz2              Write .sdf.bz2 files
     --offline          Refuse remote sources; for a local archive, fail and
                        list any required tiles that are missing
-    --no-despike       Leave isolated elevation spikes untouched (default is
-                       to remove multi-cell Copernicus-style cones that are
-                       far above a surrounding ring; residual tails may remain)
+    --despike          Opt-in spike removal (ring R=6, 100/150 m thresholds;
+                       residual tails may remain). Off by default so terrain
+                       is not altered unless requested.
+    --no-despike       Alias; despiking is already off by default
     --workers N        Parallel workers for --bbox (default 1)
     --bbox ...         Generate every 1x1 degree page overlapping the box,
                        with longitudes in degrees EAST (replaces the

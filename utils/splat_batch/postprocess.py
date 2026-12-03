@@ -311,19 +311,21 @@ def postprocess_job(job, config):
             log.info("%s: no %s area above the minimum size", job.job_id,
                      level)
             continue
+        props = {
+            "callsign": job.callsign,
+            "frequency": job.frequency_mhz,
+            "band": job.band,
+            "county": job.county,
+            "level": level,
+            "params_version": str(config["params_version"]),
+            "terrain": "SDF",
+        }
+        if config.get("mapterhorn", {}).get("enabled"):
+            props["terrain"] = "Mapterhorn"
+            props["attribution"] = "https://mapterhorn.com/attribution"
         features.append({
             "type": "Feature",
-            "properties": {
-                "callsign": job.callsign,
-                "frequency": job.frequency_mhz,
-                "band": job.band,
-                "county": job.county,
-                "level": level,
-                "params_version": str(config["params_version"]),
-                "terrain": "Mapterhorn",
-                "attribution":
-                    "https://mapterhorn.com/attribution",
-            },
+            "properties": props,
             "geometry": mapping(geometry),
         })
     return features

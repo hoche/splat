@@ -107,4 +107,23 @@ def validate(config):
     if mt["enabled"] and not (mt.get("source") and mt.get("cache")):
         raise ConfigError("mapterhorn requires both a source and a cache "
                           "directory (--mt-source / --mt-cache)")
+
+    # Absolutize paths used both at the CLI cwd (prefetch) and under each
+    # job workdir (SPLAT! cwd=job.workdir); relative values would diverge.
+    # Bare command names (no directory component) stay on PATH.
+    def _abs_path_arg(value):
+        if not value:
+            return value
+        if os.path.dirname(value) or value.startswith("."):
+            return os.path.abspath(value)
+        return value
+
+    config["splat_bin"] = _abs_path_arg(config.get("splat_bin"))
+    if mt.get("source") and not (
+            mt["source"].startswith("http://") or
+            mt["source"].startswith("https://")):
+        mt["source"] = os.path.abspath(mt["source"])
+    if mt.get("cache"):
+        mt["cache"] = os.path.abspath(mt["cache"])
+    mt["bin"] = _abs_path_arg(mt.get("bin"))
     return config

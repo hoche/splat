@@ -40,7 +40,7 @@ Simulcast TX sites share callsign `LA5MR`, so batch keys are uniquified
 | Metric | Value |
 |--------|-------|
 | Output directory (ephemeral) | `/tmp/splat-batch-la5mr` |
-| Checked-in copies | [`test-results/`](../test-results/) |
+| Graphical outputs | Not stored in git; publish as release assets |
 | Jobs | **11 run**, **0 failed**, **0 skipped** |
 | Elapsed | ~1645 s (~27 min) |
 | Terrain | Mapterhorn (`planet.pmtiles`) |
@@ -49,7 +49,7 @@ Simulcast TX sites share callsign `LA5MR`, so batch keys are uniquified
 
 County GeoJSON/FlatGeobuf (Innlandet compressed with bzip2), Google Earth
 KML/KMZ, a coverage-map sample, and gnuplot path-profile samples are in
-[`test-results/`](../test-results/) (see that folder's README). The original
+Large outputs are not stored in the git tree. The original
 batch tree under `/tmp` is ephemeral. Feature GeoJSON (hear/talk) was written
 under `features/` in that directory; one small sample is checked in.
 

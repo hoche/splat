@@ -54,7 +54,7 @@ For packages, compile, and install instructions, start with the top-level
 - **[la5mr_batch_results.md](la5mr_batch_results.md)** - Limited LA5MR batch
   - OSM relation/18780801 (11 members), joz positions, Bagn excluded
   - 11 run / 0 failed; ITM error 3 kept
-  - Checked-in county/KML/plot samples: [test-results/](../test-results/)
+  - Large county/KML/plot samples: not stored in git (see release assets)
 
 ### Manual Pages
 

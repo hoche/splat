@@ -883,6 +883,7 @@ TEST_F(CommandLineParserTest, MapterhornOptions) {
                                      "-mt-zoom",    "11",
                                      "-mt-cache",   "/tmp/x",
                                      "-mt-source",  "planet.pmtiles",
+                                     "-mt-tool",    "mapterhorn2sdf",
                                      "-mt-offline"};
     auto argv = MakeArgv(args);
 
@@ -895,11 +896,21 @@ TEST_F(CommandLineParserTest, MapterhornOptions) {
     EXPECT_EQ(sr.mt_zoom, 11);
     EXPECT_EQ(sr.mt_cache, "/tmp/x");
     EXPECT_EQ(sr.mt_source, "planet.pmtiles");
+    EXPECT_EQ(sr.mapterhorn2sdf_path, "mapterhorn2sdf");
 #else
     EXPECT_FALSE(result);
     EXPECT_TRUE(options.parse_error);
     EXPECT_FALSE(sr.mapterhorn);
 #endif
+}
+
+TEST_F(CommandLineParserTest, MapterhornMissingSourceValue) {
+    std::vector<std::string> args = {"splat", "-t", "tx.qth", "-mt-source",
+                                     "-hd"};
+    auto argv = MakeArgv(args);
+
+    EXPECT_FALSE(ParseCommandLine(args.size(), argv.data(), sr, options));
+    EXPECT_TRUE(options.parse_error);
 }
 
 // Test that Mapterhorn is off by default and an invalid zoom is rejected

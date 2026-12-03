@@ -64,6 +64,7 @@ splat
 -mt-source <path|url> PMTiles source (default https://download.mapterhorn.com/planet.pmtiles)
 -mt-zoom <z> Zoom (default 12 HD / 10 standard)
 -mt-cache <dir> Generated SDF directory (default: -d path, else ./sdf-cache)
+-mt-tool <path> mapterhorn2sdf executable (optional)
 -mt-offline No network; fail listing missing pages
 ```
 
@@ -124,6 +125,7 @@ When `-mapterhorn` is given, **SPLAT!** works out which 1-degree by 1-degree SDF
 -mt-source <path|url>  PMTiles source (default https://download.mapterhorn.com/planet.pmtiles)
 -mt-zoom <z>           Zoom (default 12 HD / 10 standard)
 -mt-cache <dir>        Generated SDF directory (default: -d path, else ./sdf-cache)
+-mt-tool <path>        mapterhorn2sdf executable (optional)
 -mt-offline            No network; fail listing missing pages
 ```
 

@@ -39,7 +39,9 @@ jobs:
           zlib1g-dev \
           libpng-dev \
           libjpeg-dev \
-          libgdal-dev
+          libgdal-dev \
+          libcurl4-openssl-dev \
+          libwebp-dev
 
     - name: Configure CMake
       env:
@@ -82,7 +84,7 @@ jobs:
 
     - name: Install dependencies
       run: |
-        brew install cmake ninja bzip2 zlib libpng jpeg gdal
+        brew install cmake ninja bzip2 zlib libpng jpeg gdal curl webp
 
     - name: Configure CMake
       run: |
@@ -121,7 +123,7 @@ jobs:
 
     - name: Install dependencies
       run: |
-        brew install cmake ninja bzip2 zlib libpng jpeg gdal
+        brew install cmake ninja bzip2 zlib libpng jpeg gdal curl webp
 
     - name: Configure, build, and test Debug
       run: |
@@ -169,7 +171,7 @@ jobs:
         shell: bash
         run: |
           # Install dependencies
-          sudo pkg install -y git cmake ninja bzip2 googletest png jpeg-turbo gdal
+          sudo pkg install -y git cmake ninja bzip2 googletest png jpeg-turbo gdal curl webp
 
           # Configure
           cmake -B build \

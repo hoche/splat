@@ -190,6 +190,7 @@ def main(argv=None):
         _setup_logging(args.verbose, os.path.join(out_dir, "splat-batch.log"))
 
     report = RunReport()
+    report.mapterhorn = bool(config["mapterhorn"]["enabled"])
     try:
         records, bad = read_inputs(args.input, config, args.input_format)
     except ValueError as exc:
